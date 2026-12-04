@@ -25,34 +25,6 @@
 				</div>
 
 				<div class="form-group">
-					<label class="font-weight-bold">Shipping Address</label>
-					<span class="text-secondary small">Only administrators can view this information</span>
-					<p>@Model.UserProfileViewModel.Address</p>
-				</div>
-
-				<div class="form-group">
-					<label class="font-weight-bold">City</label>
-					<span class="text-secondary small">Only administrators can view this information</span>
-					<p>@Model.UserProfileViewModel.City</p>
-				</div>
-				<div class="form-group">
-					<label class="font-weight-bold">State</label>
-					<span class="text-secondary small">Only administrators can view this information</span>
-					<p>@Model.UserProfileViewModel.State</p>
-				</div>
-				<div class="form-group">
-					<label class="font-weight-bold">Country</label>
-					<span class="text-secondary small">Only administrators can view this information</span>
-					<p>@Model.UserProfileViewModel.Country</p>
-				</div>
-
-				<div class="form-group">
-					<label class="font-weight-bold">Postal Code</label>
-					<span class="text-secondary small">Only administrators can view this information</span>
-					<p>@Model.UserProfileViewModel.PostalCode</p>
-				</div>
-
-				<div class="form-group">
 					<label class="font-weight-bold">Birthday</label>
 					<p>@Model.UserProfileViewModel.Birthday</p>
 				</div>
@@ -72,6 +44,38 @@
 		</div>
 		<br />
 
+		<div class="card">
+			<div class="card-header">
+				<b>Shipping Address</b>
+			</div>
+			<div class="card-body">
+				<p class="text-secondary small mb-1">City, State (optional), and Country are used for <a href="/User/Map/@Model.UserId">map</a> location.</p>
+				<p class="text-secondary small">Full shipping address is only visible to admins and is used for shipping books and other packages to members from time to time.</p>
+
+				<div class="form-group">
+					<label class="font-weight-bold">Street Address</label>
+					<p>@Model.UserProfileViewModel.Address</p>
+				</div>
+				<div class="form-group">
+					<label class="font-weight-bold">City</label>
+					<p>@Model.UserProfileViewModel.City</p>
+				</div>
+				<div class="form-group">
+					<label class="font-weight-bold">State / Province / Region</label>
+					<p>@Model.UserProfileViewModel.State</p>
+				</div>
+				<div class="form-group">
+					<label class="font-weight-bold">Postal Code</label>
+					<p>@Model.UserProfileViewModel.PostalCode</p>
+				</div>
+				<div class="form-group">
+					<label class="font-weight-bold">Country</label>
+					<p>@Model.UserProfileViewModel.Country</p>
+				</div>
+				<a class="btn btn-primary nav-item" href="/User/MyProfile/ShippingAddress">Edit</a>
+			</div>
+		</div>
+		<br />
 		<div class="card">
 			<div class="card-header">
 				<b>Books You've Read</b>

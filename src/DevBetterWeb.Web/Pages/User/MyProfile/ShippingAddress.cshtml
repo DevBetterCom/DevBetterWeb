@@ -1,0 +1,83 @@
+@page
+@model DevBetterWeb.Web.Pages.User.MyProfile.ShippingAddressModel
+@{
+	ViewData["Title"] = "My Profile: Shipping Address";
+}
+
+<h3>My Profile: Shipping Address</h3>
+
+<form method="post">
+	<div class="row">
+		<div class="col-md-7">
+			<div class="card">
+				<div class="card-header">
+					<b>Shipping Address</b>
+				</div>
+				<div class="card-body">
+					<p class="text-secondary small mb-1" id="shipping-address-map-help">
+						City, State (optional), and Country are used for <a href="/User/Map/@Model.UserId">map</a> location.
+					</p>
+					<p class="text-secondary small" id="shipping-address-privacy-help">
+						Full shipping address is only visible to admins and is used for shipping books and other packages to members from time to time.
+					</p>
+
+					<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+					<div class="form-group">
+						<label asp-for="ShippingAddress.Street" class="font-weight-bold"></label>
+						<span class="text-secondary small">(optional)</span>
+						<textarea asp-for="ShippingAddress.Street" rows="3" style="max-width: 100%" autocomplete="street-address"
+							aria-describedby="shipping-address-privacy-help"
+							class="form-control form-control-sm"></textarea>
+						<span asp-validation-for="ShippingAddress.Street" class="text-danger"></span>
+					</div>
+
+					<div class="form-group">
+						<label asp-for="ShippingAddress.City" class="font-weight-bold"></label>
+						<input asp-for="ShippingAddress.City" type="text" autocomplete="address-level2"
+							aria-describedby="shipping-address-map-help"
+							class="form-control form-control-sm" />
+						<span asp-validation-for="ShippingAddress.City" class="text-danger"></span>
+					</div>
+
+					<div class="form-group">
+						<label asp-for="ShippingAddress.State" class="font-weight-bold"></label>
+						<span class="text-secondary small">(optional)</span>
+						<input asp-for="ShippingAddress.State" type="text" autocomplete="address-level1"
+							aria-describedby="shipping-address-map-help"
+							class="form-control form-control-sm" />
+						<span asp-validation-for="ShippingAddress.State" class="text-danger"></span>
+					</div>
+
+					<div class="form-group">
+						<label asp-for="ShippingAddress.PostalCode" class="font-weight-bold"></label>
+						<span class="text-secondary small">(optional)</span>
+						<input asp-for="ShippingAddress.PostalCode" type="text" autocomplete="postal-code"
+							class="form-control form-control-sm" />
+						<span asp-validation-for="ShippingAddress.PostalCode" class="text-danger"></span>
+					</div>
+
+					<div class="form-group">
+						<label asp-for="ShippingAddress.Country" class="font-weight-bold"></label>
+						<select asp-for="ShippingAddress.Country" asp-items="Model.Countries" autocomplete="country-name"
+							aria-describedby="shipping-address-map-help"
+							class="form-control form-control-sm">
+							<option value="">Select a country</option>
+						</select>
+						<span asp-validation-for="ShippingAddress.Country" class="text-danger"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<br />
+	<input type="submit" value="Save" class="btn btn-success" />
+	<a class="btn btn-primary nav-item" href="./">Back to My Profile</a>
+</form>
+
+@section scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
