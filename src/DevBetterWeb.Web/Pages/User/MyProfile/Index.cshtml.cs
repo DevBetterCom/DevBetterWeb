@@ -19,6 +19,7 @@ public class IndexModel : PageModel
   [BindProperty]
   public UserProfileViewModel UserProfileViewModel { get; set; }
   public string AvatarUrl { get; set; }
+  public string UserId { get; set; }
 
   public List<Book> Books { get; set; } = new List<Book>();
 
@@ -51,6 +52,7 @@ public class IndexModel : PageModel
     var currentUserName = User.Identity!.Name;
     var applicationUser = await _userManager.FindByNameAsync(currentUserName!);
     AvatarUrl = string.Format(Constants.AVATAR_IMGURL_FORMAT_STRING, applicationUser!.Id);
+    UserId = applicationUser.Id;
 
     var spec = new MemberByUserIdWithBooksReadAndMemberSubscriptionsSpec(applicationUser.Id);
 		Member? member = await _memberRepository.FirstOrDefaultAsync(spec);

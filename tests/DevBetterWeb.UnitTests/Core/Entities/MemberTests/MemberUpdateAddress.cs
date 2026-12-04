@@ -75,6 +75,29 @@ public class MemberUpdateAddress
   }
 
   [Fact]
+  public void RecordsShippingAddressEventWithPreviousAddress()
+  {
+    var member = GetMemberWithDefaultAddress();
+    member.UpdateShippingAddress(_initialAddress, "London", _initialState, _initialPostalCode, _initialCountry);
+    var eventCreated = member.DomainEvents.OfType<MemberAddressUpdatedEvent>().Single();
+
+    Assert.NotNull(eventCreated.OldAddress);
+    Assert.Equal(_initialCity, eventCreated.OldAddress!.City);
+    Assert.Equal("London", member.ShippingAddress!.City);
+    Assert.NotEqual(eventCreated.OldAddress.ToCityStateCountryString(), member.ShippingAddress.ToCityStateCountryString());
+  }
+
+  [Fact]
+  public void RecordsShippingAddressEventWithNoPreviousAddressGivenFirstAddress()
+  {
+    var member = MemberHelpers.CreateWithDefaultConstructor();
+    member.UpdateShippingAddress("", "Kent", "", "", "United States of America");
+    var eventCreated = member.DomainEvents.OfType<MemberAddressUpdatedEvent>().Single();
+
+    Assert.Null(eventCreated.OldAddress);
+  }
+
+  [Fact]
   public void RecordsEventWithAppendedDetailsIfOtherThingsChanged()
   {
     string newDiscord = Guid.NewGuid().ToString();
