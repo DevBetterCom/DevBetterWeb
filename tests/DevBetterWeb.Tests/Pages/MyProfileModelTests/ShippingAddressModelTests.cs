@@ -57,7 +57,7 @@ public class ShippingAddressModelTests
 	public async Task OnGetRegistersMemberGivenNoMemberRecord()
 	{
 		_memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), Arg.Any<CancellationToken>())
-			.Returns((Member?)null);
+			.Returns(null);
 		_registrationService.RegisterMemberAsync(UserId).Returns(_member);
 
 		await _pageModel.OnGetAsync();
