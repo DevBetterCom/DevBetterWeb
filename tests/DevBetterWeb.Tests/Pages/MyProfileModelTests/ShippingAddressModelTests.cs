@@ -126,7 +126,7 @@ public class ShippingAddressModelTests
 	public async Task OnPostThrowsGivenNoMemberRecord()
 	{
 		_memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), Arg.Any<CancellationToken>())
-			.Returns((Member?)null);
+			.Returns(null);
 		_pageModel.ShippingAddress = new UserShippingAddressUpdateModel { City = "Kent", Country = "United States of America" };
 
 		await Assert.ThrowsAsync<MemberNotFoundException>(() => _pageModel.OnPostAsync());
