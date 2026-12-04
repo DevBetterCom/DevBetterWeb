@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using DevBetterWeb.Core.Entities;
 using DevBetterWeb.Core.Events;
+using DevBetterWeb.Core.Exceptions;
 using DevBetterWeb.Core.Interfaces;
 using DevBetterWeb.Core.Specs;
 using DevBetterWeb.Infrastructure.Identity.Data;
@@ -81,6 +82,9 @@ public class ShippingAddressModelTests
 		Assert.Equal("", _member.ShippingAddress.PostalCode);
 		Assert.Equal("United States of America", _member.ShippingAddress.Country);
 		Assert.Contains(_member.DomainEvents, e => e is MemberAddressUpdatedEvent);
+		// A blank street leaves the legacy address empty, so no admin "home address" notice is raised.
+		Assert.Null(_member.Address);
+		Assert.DoesNotContain(_member.DomainEvents, e => e is MemberHomeAddressUpdatedEvent);
 		await _memberRepository.Received(1).UpdateAsync(_member, Arg.Any<CancellationToken>());
 	}
 
@@ -116,5 +120,15 @@ public class ShippingAddressModelTests
 		Assert.Equal(UserId, _pageModel.UserId);
 		Assert.Null(_member.ShippingAddress);
 		await _memberRepository.DidNotReceive().UpdateAsync(Arg.Any<Member>(), Arg.Any<CancellationToken>());
+	}
+
+	[Fact]
+	public async Task OnPostThrowsGivenNoMemberRecord()
+	{
+		_memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), Arg.Any<CancellationToken>())
+			.Returns((Member?)null);
+		_pageModel.ShippingAddress = new UserShippingAddressUpdateModel { City = "Kent", Country = "United States of America" };
+
+		await Assert.ThrowsAsync<MemberNotFoundException>(() => _pageModel.OnPostAsync());
 	}
 }

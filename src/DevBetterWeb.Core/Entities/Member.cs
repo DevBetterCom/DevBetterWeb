@@ -187,6 +187,11 @@ public class Member : BaseEntity, IAggregateRoot
 
 	public void UpdateShippingAddress(string street, string city, string state, string postalCode, string country, bool isEvent = true)
 	{
+		// Address.Update changes the address in place, so keep a copy of the old one for the event.
+		var oldAddress = ShippingAddress is null
+			? null
+			: new Address(ShippingAddress.Street, ShippingAddress.City, ShippingAddress.State, ShippingAddress.PostalCode, ShippingAddress.Country);
+
 		bool isUpdated;
 		if (ShippingAddress == null)
 		{
@@ -200,7 +205,7 @@ public class Member : BaseEntity, IAggregateRoot
 
 		if (isEvent && isUpdated)
 		{
-			var addressUpdatedEvent = new MemberAddressUpdatedEvent(this, ShippingAddress);
+			var addressUpdatedEvent = new MemberAddressUpdatedEvent(this, oldAddress);
 			RegisterDomainEvent(addressUpdatedEvent);
 		}
 	}
@@ -465,7 +470,7 @@ public class Member : BaseEntity, IAggregateRoot
 				decimal latdec;
 				bool parseResult = decimal.TryParse(lat.ToString(), out latdec);
 				decimal lngdec;
-				parseResult = decimal.TryParse(lat.ToString(), out lngdec) && parseResult;
+				parseResult = decimal.TryParse(lng.ToString(), out lngdec) && parseResult;
 
 				if (!parseResult)
 				{

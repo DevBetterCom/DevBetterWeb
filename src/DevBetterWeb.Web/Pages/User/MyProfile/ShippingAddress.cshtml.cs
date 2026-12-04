@@ -65,8 +65,9 @@ public class ShippingAddressModel : PageModel
 			Clean(ShippingAddress.State),
 			Clean(ShippingAddress.PostalCode),
 			Clean(ShippingAddress.Country));
-		// Keep the legacy free-text address in step; changing it notifies admins.
-		member.UpdateAddress(street);
+		// Keep the legacy free-text address in step; changing it notifies admins. A blank street is
+		// stored as null so that saving only City and Country does not look like an address change.
+		member.UpdateAddress(street.Length == 0 ? null : street);
 
 		await _memberRepository.UpdateAsync(member);
 

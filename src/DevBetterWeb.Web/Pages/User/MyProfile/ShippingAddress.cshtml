@@ -1,4 +1,4 @@
-@page
+﻿@page
 @model DevBetterWeb.Web.Pages.User.MyProfile.ShippingAddressModel
 @{
 	ViewData["Title"] = "My Profile: Shipping Address";
@@ -24,8 +24,7 @@
 					<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
 					<div class="form-group">
-						<label asp-for="ShippingAddress.Street" class="font-weight-bold"></label>
-						<span class="text-secondary small">(optional)</span>
+						<label asp-for="ShippingAddress.Street" class="font-weight-bold">@Html.DisplayNameFor(m => m.ShippingAddress.Street) <span class="text-secondary small font-weight-normal">(optional)</span></label>
 						<textarea asp-for="ShippingAddress.Street" rows="3" style="max-width: 100%" autocomplete="street-address"
 							aria-describedby="shipping-address-privacy-help"
 							class="form-control form-control-sm"></textarea>
@@ -33,16 +32,15 @@
 					</div>
 
 					<div class="form-group">
-						<label asp-for="ShippingAddress.City" class="font-weight-bold"></label>
-						<input asp-for="ShippingAddress.City" type="text" autocomplete="address-level2"
+						<label asp-for="ShippingAddress.City" class="font-weight-bold">@Html.DisplayNameFor(m => m.ShippingAddress.City) <span class="text-danger" aria-hidden="true">*</span></label>
+						<input asp-for="ShippingAddress.City" type="text" required aria-required="true" autocomplete="address-level2"
 							aria-describedby="shipping-address-map-help"
 							class="form-control form-control-sm" />
 						<span asp-validation-for="ShippingAddress.City" class="text-danger"></span>
 					</div>
 
 					<div class="form-group">
-						<label asp-for="ShippingAddress.State" class="font-weight-bold"></label>
-						<span class="text-secondary small">(optional)</span>
+						<label asp-for="ShippingAddress.State" class="font-weight-bold">@Html.DisplayNameFor(m => m.ShippingAddress.State) <span class="text-secondary small font-weight-normal">(optional)</span></label>
 						<input asp-for="ShippingAddress.State" type="text" autocomplete="address-level1"
 							aria-describedby="shipping-address-map-help"
 							class="form-control form-control-sm" />
@@ -50,16 +48,15 @@
 					</div>
 
 					<div class="form-group">
-						<label asp-for="ShippingAddress.PostalCode" class="font-weight-bold"></label>
-						<span class="text-secondary small">(optional)</span>
+						<label asp-for="ShippingAddress.PostalCode" class="font-weight-bold">@Html.DisplayNameFor(m => m.ShippingAddress.PostalCode) <span class="text-secondary small font-weight-normal">(optional)</span></label>
 						<input asp-for="ShippingAddress.PostalCode" type="text" autocomplete="postal-code"
 							class="form-control form-control-sm" />
 						<span asp-validation-for="ShippingAddress.PostalCode" class="text-danger"></span>
 					</div>
 
 					<div class="form-group">
-						<label asp-for="ShippingAddress.Country" class="font-weight-bold"></label>
-						<select asp-for="ShippingAddress.Country" asp-items="Model.Countries" autocomplete="country-name"
+						<label asp-for="ShippingAddress.Country" class="font-weight-bold">@Html.DisplayNameFor(m => m.ShippingAddress.Country) <span class="text-danger" aria-hidden="true">*</span></label>
+						<select asp-for="ShippingAddress.Country" required aria-required="true" asp-items="Model.Countries" autocomplete="country-name"
 							aria-describedby="shipping-address-map-help"
 							class="form-control form-control-sm">
 							<option value="">Select a country</option>
