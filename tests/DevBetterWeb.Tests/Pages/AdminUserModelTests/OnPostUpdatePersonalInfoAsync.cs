@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
+using NSubstitute.ReturnsExtensions;
 using Xunit;
 
 namespace DevBetterWeb.Tests.Pages.AdminUserModelTests;
@@ -270,7 +271,7 @@ public class OnPostUpdatePersonalInfoAsync
   public async Task RedisplaysFormWithErrorGivenNoMemberRecord()
   {
     _memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), Arg.Any<CancellationToken>())
-      .Returns((Member?)null);
+      .ReturnsNull();
     _pageModel.UserPersonalUpdateModel = new UserPersonalUpdateModel { FirstName = "Kajan", LastName = "Smith" };
 
     var result = await _pageModel.OnPostUpdatePersonalInfoAsync(UserId);

@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using NSubstitute;
+using NSubstitute.ReturnsExtensions;
 using Xunit;
 
 namespace DevBetterWeb.Tests.Pages.MyProfileModelTests;
@@ -57,7 +58,7 @@ public class ShippingAddressModelTests
 	public async Task OnGetRegistersMemberGivenNoMemberRecord()
 	{
 		_memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), Arg.Any<CancellationToken>())
-			.Returns((Member?)null);
+			.ReturnsNull();
 		_registrationService.RegisterMemberAsync(UserId).Returns(_member);
 
 		await _pageModel.OnGetAsync();
@@ -126,7 +127,7 @@ public class ShippingAddressModelTests
 	public async Task OnPostThrowsGivenNoMemberRecord()
 	{
 		_memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), Arg.Any<CancellationToken>())
-			.Returns((Member?)null);
+			.ReturnsNull();
 		_pageModel.ShippingAddress = new UserShippingAddressUpdateModel { City = "Kent", Country = "United States of America" };
 
 		await Assert.ThrowsAsync<MemberNotFoundException>(() => _pageModel.OnPostAsync());

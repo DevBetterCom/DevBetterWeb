@@ -3,6 +3,7 @@ using System.Threading;
 using DevBetterWeb.Web.Interfaces;
 using Xunit;
 using NSubstitute;
+using NSubstitute.ReturnsExtensions;
 using System.Threading.Tasks;
 using DevBetterWeb.Core.Entities;
 using DevBetterWeb.Infrastructure.Interfaces;
@@ -29,7 +30,7 @@ public class GetBookDetailsAsync
 	{
 		// Arrange
 		var bookId = "1";
-		_bookServiceMock.GetBookByIdAsync(int.Parse(bookId)).Returns((BookDetailsViewModel?)null);
+		_bookServiceMock.GetBookByIdAsync(int.Parse(bookId)).ReturnsNull();
 
 		// Act
 		var result = await _filteredBookDetailsService.GetBookDetailsAsync(bookId);
