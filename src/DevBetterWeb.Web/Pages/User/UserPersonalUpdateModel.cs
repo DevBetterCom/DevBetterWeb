@@ -7,6 +7,15 @@ namespace DevBetterWeb.Web.Pages.User;
 
 public class UserPersonalUpdateModel
 {
+	/// <summary>The properties that make up the shipping address.</summary>
+	public static readonly string[] ShippingAddressFields =
+	[
+		nameof(Address),
+		nameof(City),
+		nameof(State),
+		nameof(Country),
+		nameof(PostalCode),
+	];
 
 	[Required]
 	public string? FirstName { get; set; }
@@ -27,7 +36,7 @@ public class UserPersonalUpdateModel
 	[StringLength(12)]
 	public string? PostalCode { get; set; }
 	[Range(1, 31)]
-  [BirthdayDay]
+	[BirthdayDay]
 	public int? BirthdayDay { get; set; }
 	[Range(1, 12)]
 	public int? BirthdayMonth { get; set; }

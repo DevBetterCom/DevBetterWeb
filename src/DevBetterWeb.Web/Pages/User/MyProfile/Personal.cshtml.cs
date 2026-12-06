@@ -66,6 +66,13 @@ public class MyProfilePersonalModel : PageModel
 
   public async Task OnPost()
   {
+    // The shipping address is edited and saved on its own page (ShippingAddress.cshtml), so the
+    // address rules of the shared UserPersonalUpdateModel do not apply here.
+    foreach (var field in UserPersonalUpdateModel.ShippingAddressFields)
+    {
+      ModelState.Remove($"{nameof(UserPersonalUpdateModel)}.{field}");
+    }
+
     if (!ModelState.IsValid) return;
     // TODO: consider only getting the user alias not the whole URL for social media links
     // TODO: assess risk of XSS attacks and how to mitigate
@@ -80,8 +87,6 @@ public class MyProfilePersonalModel : PageModel
     member.UpdateName(UserPersonalUpdateModel.FirstName, UserPersonalUpdateModel.LastName);
     member.UpdatePEInfo(UserPersonalUpdateModel.PEFriendCode, UserPersonalUpdateModel.PEUsername);
     member.UpdateAboutInfo(UserPersonalUpdateModel.AboutInfo);
-    member.UpdateAddress(UserPersonalUpdateModel.Address);
-    member.UpdateShippingAddress(UserPersonalUpdateModel.Address!, UserPersonalUpdateModel.City!, UserPersonalUpdateModel.State!, UserPersonalUpdateModel.PostalCode!, UserPersonalUpdateModel.Country!);
     member.UpdateBirthday(UserPersonalUpdateModel.BirthdayDay, UserPersonalUpdateModel.BirthdayMonth);
     member.UpdateDiscord(UserPersonalUpdateModel.DiscordUsername);
     member.UpdateEmail(UserPersonalUpdateModel.Email);
