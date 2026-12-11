@@ -4,5 +4,5 @@ namespace DevBetterWeb.Core.Interfaces;
 
 public interface IMapCoordinateService
 {
-  Task<string> GetMapCoordinates(string address);
+	Task<string> GetMapCoordinates(string address);
 }

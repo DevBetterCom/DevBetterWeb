@@ -9,16 +9,16 @@ namespace DevBetterWeb.Core.Handlers;
 
 public class DiscordLogExceptionHandler : IHandle<ExceptionEvent>
 {
-  private readonly AdminUpdatesWebhook _webhook;
+	private readonly AdminUpdatesWebhook _webhook;
 
-  public DiscordLogExceptionHandler(AdminUpdatesWebhook webhook)
-  {
-    _webhook = webhook;
-  }
+	public DiscordLogExceptionHandler(AdminUpdatesWebhook webhook)
+	{
+		_webhook = webhook;
+	}
 
-  public Task Handle(ExceptionEvent domainEvent, CancellationToken cancellationToken)
-  {
-    var message = $"Exception {DateTime.UtcNow}: {domainEvent.Exception}";
-    return _webhook.SendAsync(message);
-  }
+	public Task Handle(ExceptionEvent domainEvent, CancellationToken cancellationToken)
+	{
+		var message = $"Exception {DateTime.UtcNow}: {domainEvent.Exception}";
+		return _webhook.SendAsync(message);
+	}
 }

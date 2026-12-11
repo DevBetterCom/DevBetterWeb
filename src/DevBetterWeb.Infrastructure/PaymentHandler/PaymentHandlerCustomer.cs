@@ -2,12 +2,12 @@
 
 public class PaymentHandlerCustomer
 {
-  public string CustomerId { get; set; }
-  public string Email { get; set; }
+	public string CustomerId { get; set; }
+	public string Email { get; set; }
 
-  public PaymentHandlerCustomer(string customerId, string email)
-  {
-    CustomerId = customerId;
-    Email = email;
-  }
+	public PaymentHandlerCustomer(string customerId, string email)
+	{
+		CustomerId = customerId;
+		Email = email;
+	}
 }

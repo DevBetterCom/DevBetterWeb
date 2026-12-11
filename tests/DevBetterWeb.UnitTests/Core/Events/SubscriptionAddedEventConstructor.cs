@@ -9,31 +9,31 @@ namespace DevBetterWeb.UnitTests.Core.Events;
 
 public class SubscriptionAddedEventConstructor
 {
-  private readonly Member _member = MemberHelpers.CreateWithDefaultConstructor();
-  private readonly MemberSubscription _memberSubscription = SubscriptionHelpers.GetDefaultTestSubscription();
+	private readonly Member _member = MemberHelpers.CreateWithDefaultConstructor();
+	private readonly MemberSubscription _memberSubscription = SubscriptionHelpers.GetDefaultTestSubscription();
 
-  [Fact]
-  public void ShouldSetValues()
-  {
-    var sut = new SubscriptionAddedEvent(_member, _memberSubscription);
+	[Fact]
+	public void ShouldSetValues()
+	{
+		var sut = new SubscriptionAddedEvent(_member, _memberSubscription);
 
-    sut.Member.ShouldBe(_member);
-    sut.MemberSubscription.ShouldBe(_memberSubscription);
-  }
+		sut.Member.ShouldBe(_member);
+		sut.MemberSubscription.ShouldBe(_memberSubscription);
+	}
 
-  [Fact]
-  public void ShouldThrowExceptionWhenMemberIsNull()
-  {
-    var action = () => new SubscriptionAddedEvent(null!, _memberSubscription);
+	[Fact]
+	public void ShouldThrowExceptionWhenMemberIsNull()
+	{
+		var action = () => new SubscriptionAddedEvent(null!, _memberSubscription);
 
-    action.ShouldThrow<ArgumentNullException>();
-  }
-    
-  [Fact]
-  public void ShouldThrowExceptionWhenMemberSubscriptionIsNull()
-  {
-    var action = () => new SubscriptionAddedEvent(_member, null!);
+		action.ShouldThrow<ArgumentNullException>();
+	}
 
-    action.ShouldThrow<ArgumentNullException>();
-  }
+	[Fact]
+	public void ShouldThrowExceptionWhenMemberSubscriptionIsNull()
+	{
+		var action = () => new SubscriptionAddedEvent(_member, null!);
+
+		action.ShouldThrow<ArgumentNullException>();
+	}
 }

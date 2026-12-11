@@ -5,10 +5,10 @@ namespace DevBetterWeb.Core.Events;
 
 public class VideoAddedEvent : BaseDomainEvent
 {
-  public VideoAddedEvent(ArchiveVideo video)
-  {
-    Video = video;
-  }
+	public VideoAddedEvent(ArchiveVideo video)
+	{
+		Video = video;
+	}
 
-  public ArchiveVideo Video { get; }
+	public ArchiveVideo Video { get; }
 }

@@ -10,7 +10,7 @@ public interface ILocalMigrationService<TContext> where TContext : DbContext
 	Task ApplyDatabaseMigrationsAsync();
 }
 
-public class MigrationService<TContext> : ILocalMigrationService<TContext> 
+public class MigrationService<TContext> : ILocalMigrationService<TContext>
 	where TContext : DbContext
 {
 	private readonly ILogger<MigrationService<TContext>> _logger;
@@ -18,11 +18,11 @@ public class MigrationService<TContext> : ILocalMigrationService<TContext>
 	private readonly TContext _dbContext;
 
 	public MigrationService(
-		TContext            context,
-		ILoggerFactory      loggerFactory)
+		TContext context,
+		ILoggerFactory loggerFactory)
 	{
-		_logger       = loggerFactory.CreateLogger<MigrationService<TContext>>();
-		_dbContext    = context;
+		_logger = loggerFactory.CreateLogger<MigrationService<TContext>>();
+		_dbContext = context;
 	}
 
 	public async Task ApplyDatabaseMigrationsAsync()

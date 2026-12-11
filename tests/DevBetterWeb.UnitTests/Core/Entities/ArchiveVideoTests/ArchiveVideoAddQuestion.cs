@@ -5,11 +5,11 @@ namespace DevBetterWeb.UnitTests.Core.ArchiveVideoTests;
 
 public class ArchiveVideoAddQuestion
 {
-  [Fact]
-  public void ThrowsArgumentNullExceptionGivenNullQuestion()
-  {
-    var video = new ArchiveVideo();
+	[Fact]
+	public void ThrowsArgumentNullExceptionGivenNullQuestion()
+	{
+		var video = new ArchiveVideo();
 
-    // var exception = Assert.Throws<ArgumentNullException>(() => video.AddQuestion(null!));
-  }
+		// var exception = Assert.Throws<ArgumentNullException>(() => video.AddQuestion(null!));
+	}
 }

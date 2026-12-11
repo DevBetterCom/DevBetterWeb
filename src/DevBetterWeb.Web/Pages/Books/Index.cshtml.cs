@@ -12,15 +12,15 @@ public class IndexModel : PageModel
 {
 	private readonly IBookService _bookService;
 
-  public List<BookViewModel> Books { get; set; } = new ();
+	public List<BookViewModel> Books { get; set; } = new();
 
-  public IndexModel(IBookService bookService)
-  {
+	public IndexModel(IBookService bookService)
+	{
 		_bookService = bookService;
-  }
+	}
 
-  public async Task OnGet()
-  {
+	public async Task OnGet()
+	{
 		Books = await _bookService.GetAllBooksAsync();
-  }
+	}
 }

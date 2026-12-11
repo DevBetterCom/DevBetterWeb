@@ -6,10 +6,10 @@ namespace DevBetterWeb.Core.Events;
 
 public class AppStartedEvent : BaseDomainEvent, INotification
 {
-  public AppStartedEvent(DateTime startDateTime)
-  {
-    StartDateTime = startDateTime;
-  }
+	public AppStartedEvent(DateTime startDateTime)
+	{
+		StartDateTime = startDateTime;
+	}
 
-  public DateTime StartDateTime { get; }
+	public DateTime StartDateTime { get; }
 }

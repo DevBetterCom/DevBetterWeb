@@ -29,30 +29,30 @@ public class EditModel : PageModel
 		IRepository<Book> bookRepository,
 		IRepository<BookCategory> bookCategoryRepository,
 		IMapper mapper)
-  {
+	{
 		_bookRepository = bookRepository;
 		_bookCategoryRepository = bookCategoryRepository;
 		_mapper = mapper;
 	}
 
-  [BindProperty]
-  public BookDto? Book { get; set; }
+	[BindProperty]
+	public BookDto? Book { get; set; }
 
-  public async Task<IActionResult> OnGetAsync(int? id)
-  {
+	public async Task<IActionResult> OnGetAsync(int? id)
+	{
 		BookCategories = _mapper.Map<List<BookCategoryDto>>(await _bookCategoryRepository.ListAsync());
 
 		if (id == null)
-    {
-      return NotFound();
-    }
+		{
+			return NotFound();
+		}
 
 		var spec = new BookByIdWithMembersSpec(id.Value);
 		var bookEntity = await _bookRepository.FirstOrDefaultAsync(spec);
 		if (bookEntity == null)
-    {
-      return NotFound();
-    }
+		{
+			return NotFound();
+		}
 		Book = new BookDto
 		{
 			Author = bookEntity.Author,
@@ -65,18 +65,18 @@ public class EditModel : PageModel
 
 		MemberWhoUploadId = Book!.MemberWhoUploadId;
 		return Page();
-  }
+	}
 
-  // To protect from overposting attacks, enable the specific properties you want to bind to.
-  // For more details, see https://aka.ms/RazorPagesCRUD.
-  public async Task<IActionResult> OnPostAsync(int? id)
-  {
+	// To protect from overposting attacks, enable the specific properties you want to bind to.
+	// For more details, see https://aka.ms/RazorPagesCRUD.
+	public async Task<IActionResult> OnPostAsync(int? id)
+	{
 		BookCategories = _mapper.Map<List<BookCategoryDto>>(await _bookCategoryRepository.ListAsync());
 
 		if (!ModelState.IsValid)
-    {
-      return Page();
-    }
+		{
+			return Page();
+		}
 
 		var spec = new BookByIdWithMembersSpec(id!.Value);
 		var bookEntity = await _bookRepository.FirstOrDefaultAsync(spec);
@@ -92,26 +92,26 @@ public class EditModel : PageModel
 		await _bookRepository.UpdateAsync(bookEntity);
 
 		try
-    {
-      await _bookRepository.SaveChangesAsync();
-    }
-    catch (DbUpdateConcurrencyException)
-    {
-      if (!await BookExistsAsync(Book!.Id))
-      {
-        return NotFound();
-      }
-      else
-      {
-        throw;
-      }
-    }
+		{
+			await _bookRepository.SaveChangesAsync();
+		}
+		catch (DbUpdateConcurrencyException)
+		{
+			if (!await BookExistsAsync(Book!.Id))
+			{
+				return NotFound();
+			}
+			else
+			{
+				throw;
+			}
+		}
 
-    return RedirectToPage("./Index");
-  }
+		return RedirectToPage("./Index");
+	}
 
-  private async Task<bool> BookExistsAsync(int id)
-  {
+	private async Task<bool> BookExistsAsync(int id)
+	{
 		var spec = new BookByIdWithMembersSpec(id);
 
 		return await _bookRepository.AnyAsync(spec);

@@ -5,10 +5,10 @@ namespace DevBetterWeb.Core.Events;
 
 public class NewMemberCreatedEvent : BaseDomainEvent
 {
-  public NewMemberCreatedEvent(Member member)
-  {
-    Member = member;
-  }
+	public NewMemberCreatedEvent(Member member)
+	{
+		Member = member;
+	}
 
-  public Member Member { get; }
+	public Member Member { get; }
 }

@@ -15,6 +15,7 @@ using NimblePros.Vimeo.VideoTusService;
 using static DevBetterWeb.Core.Entities.Member;
 
 namespace DevBetterWeb.Core.Services;
+
 public class CreateVideoService : ICreateVideoService
 {
 	private readonly GetVideoService _getVideoService;

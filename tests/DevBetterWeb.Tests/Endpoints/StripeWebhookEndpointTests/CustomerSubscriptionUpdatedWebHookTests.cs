@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using DevBetterWeb.Core.Interfaces;
 using DevBetterWeb.Infrastructure.Interfaces;
 using DevBetterWeb.Infrastructure.Services;
@@ -13,47 +13,47 @@ namespace DevBetterWeb.Tests.Endpoints.StripeWebhookEndpointTests;
 
 public class CustomerSubscriptionUpdatedWebHookTests
 {
-  private readonly IPaymentHandlerEventService _paymentHandlerEventService = Substitute.For<IPaymentHandlerEventService>();
-  private readonly IPaymentHandlerSubscription _paymentHandlerSubscription = Substitute.For<IPaymentHandlerSubscription>();
-  private readonly IWebhookHandlerService _webhookHandlerService = Substitute.For<IWebhookHandlerService>();
+	private readonly IPaymentHandlerEventService _paymentHandlerEventService = Substitute.For<IPaymentHandlerEventService>();
+	private readonly IPaymentHandlerSubscription _paymentHandlerSubscription = Substitute.For<IPaymentHandlerSubscription>();
+	private readonly IWebhookHandlerService _webhookHandlerService = Substitute.For<IWebhookHandlerService>();
 
-  private CustomerSubscriptionUpdatedWebHook CreateEndpoint()
-  {
-    var options = Options.Create(new StripeOptions
-    {
-      StripeCustomerSubscriptionUpdatedWebHookSecretKey = StripeWebhookTestHelper.TestSecret
-    });
+	private CustomerSubscriptionUpdatedWebHook CreateEndpoint()
+	{
+		var options = Options.Create(new StripeOptions
+		{
+			StripeCustomerSubscriptionUpdatedWebHookSecretKey = StripeWebhookTestHelper.TestSecret
+		});
 
-    return new CustomerSubscriptionUpdatedWebHook(
-      Substitute.For<IAppLogger<CustomerSubscriptionDeletedWebHook>>(),
-      options,
-      _paymentHandlerEventService,
-      _paymentHandlerSubscription,
-      _webhookHandlerService);
-  }
+		return new CustomerSubscriptionUpdatedWebHook(
+			Substitute.For<IAppLogger<CustomerSubscriptionDeletedWebHook>>(),
+			options,
+			_paymentHandlerEventService,
+			_paymentHandlerSubscription,
+			_webhookHandlerService);
+	}
 
-  [Fact]
-  public async Task ReturnsBadRequestGivenMissingSignatureHeader()
-  {
-    var endpoint = CreateEndpoint();
-    var json = StripeWebhookTestHelper.BuildEventJson(EventTypes.CustomerSubscriptionUpdated);
-    StripeWebhookTestHelper.SetRequest(endpoint, json, signatureHeader: null);
+	[Fact]
+	public async Task ReturnsBadRequestGivenMissingSignatureHeader()
+	{
+		var endpoint = CreateEndpoint();
+		var json = StripeWebhookTestHelper.BuildEventJson(EventTypes.CustomerSubscriptionUpdated);
+		StripeWebhookTestHelper.SetRequest(endpoint, json, signatureHeader: null);
 
-    var result = await endpoint.HandleAsync();
+		var result = await endpoint.HandleAsync();
 
-    Assert.IsType<BadRequestObjectResult>(result);
-  }
+		Assert.IsType<BadRequestObjectResult>(result);
+	}
 
-  [Fact]
-  public async Task ReturnsOkWithoutProcessingGivenUnexpectedEventType()
-  {
-    var endpoint = CreateEndpoint();
-    var json = StripeWebhookTestHelper.BuildEventJson(EventTypes.CustomerSubscriptionCreated);
-    StripeWebhookTestHelper.SetRequest(endpoint, json, StripeWebhookTestHelper.SignPayload(json));
+	[Fact]
+	public async Task ReturnsOkWithoutProcessingGivenUnexpectedEventType()
+	{
+		var endpoint = CreateEndpoint();
+		var json = StripeWebhookTestHelper.BuildEventJson(EventTypes.CustomerSubscriptionCreated);
+		StripeWebhookTestHelper.SetRequest(endpoint, json, StripeWebhookTestHelper.SignPayload(json));
 
-    var result = await endpoint.HandleAsync();
+		var result = await endpoint.HandleAsync();
 
-    Assert.IsType<OkResult>(result);
-    _paymentHandlerEventService.DidNotReceiveWithAnyArgs().FromJson(default!);
-  }
+		Assert.IsType<OkResult>(result);
+		_paymentHandlerEventService.DidNotReceiveWithAnyArgs().FromJson(default!);
+	}
 }

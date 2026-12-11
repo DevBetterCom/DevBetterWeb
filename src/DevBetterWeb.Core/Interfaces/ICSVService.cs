@@ -5,5 +5,5 @@ namespace DevBetterWeb.Core.Interfaces;
 
 public interface ICsvService
 {
-  byte[] GetCsvByteArrayFromList(List<BillingActivity> billingActivities);
+	byte[] GetCsvByteArrayFromList(List<BillingActivity> billingActivities);
 }

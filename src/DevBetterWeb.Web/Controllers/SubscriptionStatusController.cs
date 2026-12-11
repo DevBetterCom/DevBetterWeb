@@ -13,31 +13,31 @@ namespace DevBetterWeb.Web.Controllers;
 [ApiController]
 public class SubscriptionStatusController : Controller
 {
-  private readonly IPaymentHandlerSubscription _paymentHandlerSubscription;
+	private readonly IPaymentHandlerSubscription _paymentHandlerSubscription;
 
-  public SubscriptionStatusController(IPaymentHandlerSubscription paymentHandlerSubscription)
-  {
-    _paymentHandlerSubscription = paymentHandlerSubscription;
-  }
+	public SubscriptionStatusController(IPaymentHandlerSubscription paymentHandlerSubscription)
+	{
+		_paymentHandlerSubscription = paymentHandlerSubscription;
+	}
 
-  [HttpPost]
-  public ActionResult AttemptToRetrieveSubscriptionstatus(SubscriptionStatusRequest request)
-  {
-    try
-    {
-      var status = _paymentHandlerSubscription.GetStatus(request.SubscriptionId!);
+	[HttpPost]
+	public ActionResult AttemptToRetrieveSubscriptionstatus(SubscriptionStatusRequest request)
+	{
+		try
+		{
+			var status = _paymentHandlerSubscription.GetStatus(request.SubscriptionId!);
 
-      return Json(new { _status = status });
-    }
-    catch (Exception e)
-    {
-      return Json(new { _error = e.Message });
-    }
-  }
+			return Json(new { _status = status });
+		}
+		catch (Exception e)
+		{
+			return Json(new { _error = e.Message });
+		}
+	}
 
-  public class SubscriptionStatusRequest
-  {
-    [JsonProperty("subscriptionId")]
-    public string? SubscriptionId { get; set; }
-  }
+	public class SubscriptionStatusRequest
+	{
+		[JsonProperty("subscriptionId")]
+		public string? SubscriptionId { get; set; }
+	}
 }

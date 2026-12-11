@@ -19,8 +19,8 @@ public class AppDbContext : DbContext
 			: base(options)
 	{
 		_dispatcher = dispatcher;
-	}	
-	
+	}
+
 	public AppDbContext(DbContextOptions<AppDbContext> options)
 			: this(options, null!)
 	{

@@ -13,31 +13,31 @@ namespace DevBetterWeb.Tests.Services.MemberSubscriptionEndedAdminEmailServiceTe
 
 public class SendMemberSubscriptionEndedEmailAsync
 {
-  private readonly MemberSubscriptionEndedAdminEmailService _memberSubscriptionEndedAdminEmailService;
+	private readonly MemberSubscriptionEndedAdminEmailService _memberSubscriptionEndedAdminEmailService;
 
-  private readonly UserManager<ApplicationUser> _userManager;
-  private readonly IEmailService _emailService;
-  private readonly IMemberLookupService _memberLookup;
+	private readonly UserManager<ApplicationUser> _userManager;
+	private readonly IEmailService _emailService;
+	private readonly IMemberLookupService _memberLookup;
 
-  public SendMemberSubscriptionEndedEmailAsync()
-  {
-    _userManager = UserManagerHelpers.CreateSubstitute();
-    _emailService = Substitute.For<IEmailService>();
-    _memberLookup = Substitute.For<IMemberLookupService>();
-    _memberSubscriptionEndedAdminEmailService = new MemberSubscriptionEndedAdminEmailService(
-      _userManager, _emailService, _memberLookup);
-  }
+	public SendMemberSubscriptionEndedEmailAsync()
+	{
+		_userManager = UserManagerHelpers.CreateSubstitute();
+		_emailService = Substitute.For<IEmailService>();
+		_memberLookup = Substitute.For<IMemberLookupService>();
+		_memberSubscriptionEndedAdminEmailService = new MemberSubscriptionEndedAdminEmailService(
+			_userManager, _emailService, _memberLookup);
+	}
 
-  [Fact]
-  public async Task SendsEmail()
-  {
-    _memberLookup.GetMemberByEmailAsync(Arg.Any<string>()).Returns(Substitute.For<Member>());
-    _userManager.GetUsersInRoleAsync(AuthConstants.Roles.ADMINISTRATORS).Returns(
-      new List<ApplicationUser> { Substitute.For<ApplicationUser>(), Substitute.For<ApplicationUser>() });
+	[Fact]
+	public async Task SendsEmail()
+	{
+		_memberLookup.GetMemberByEmailAsync(Arg.Any<string>()).Returns(Substitute.For<Member>());
+		_userManager.GetUsersInRoleAsync(AuthConstants.Roles.ADMINISTRATORS).Returns(
+			new List<ApplicationUser> { Substitute.For<ApplicationUser>(), Substitute.For<ApplicationUser>() });
 
-    string testEmail = "TestEmail";
-    await _memberSubscriptionEndedAdminEmailService.SendMemberSubscriptionEndedEmailAsync(testEmail, null);
+		string testEmail = "TestEmail";
+		await _memberSubscriptionEndedAdminEmailService.SendMemberSubscriptionEndedEmailAsync(testEmail, null);
 
-    await _emailService.Received(2).SendEmailAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>());
-  }
+		await _emailService.Received(2).SendEmailAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>());
+	}
 }

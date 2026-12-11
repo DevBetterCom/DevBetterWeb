@@ -4,12 +4,12 @@ using DevBetterWeb.Core.Entities;
 
 namespace DevBetterWeb.Core.Specs;
 
-public class DailyCheckByDateSpec : Specification<DailyCheck>, 
+public class DailyCheckByDateSpec : Specification<DailyCheck>,
 	ISingleResultSpecification<DailyCheck>
 {
-  public DailyCheckByDateSpec(DateTime date)
-  {
-    Query.Where(dc => dc.Date.Date.Equals(date.Date))
-      .Take(1);
-  }
+	public DailyCheckByDateSpec(DateTime date)
+	{
+		Query.Where(dc => dc.Date.Date.Equals(date.Date))
+			.Take(1);
+	}
 }

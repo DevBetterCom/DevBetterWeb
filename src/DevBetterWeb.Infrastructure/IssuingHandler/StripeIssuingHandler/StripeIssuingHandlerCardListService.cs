@@ -20,40 +20,40 @@ public class StripeIssuingHandlerCardListService : IIssuingHandlerCardListServic
 		_cardService = cardService;
 	}
 
-  public async Task<List<Card>> ListAsync(CancellationToken cancellationToken = default)
-  {
-	  var cardListOptions = new CardListOptions { Limit = 100 };
+	public async Task<List<Card>> ListAsync(CancellationToken cancellationToken = default)
+	{
+		var cardListOptions = new CardListOptions { Limit = 100 };
 
-	  var cards = new List<Card>();
-	  var stripeListCards = new StripeList<Card> { HasMore = true };
+		var cards = new List<Card>();
+		var stripeListCards = new StripeList<Card> { HasMore = true };
 
-	  while (stripeListCards.HasMore)
-	  {
-		  stripeListCards = await _cardService.ListAsync(cardListOptions, cancellationToken: cancellationToken);
-		  cards.AddRange(stripeListCards.Data);
+		while (stripeListCards.HasMore)
+		{
+			stripeListCards = await _cardService.ListAsync(cardListOptions, cancellationToken: cancellationToken);
+			cards.AddRange(stripeListCards.Data);
 		}
-		
+
 
 		return cards;
-  }
+	}
 
-  public async Task<List<Card>> ListByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
-  {
-	  var cardListOptions = new CardListOptions { Limit = 100 };
+	public async Task<List<Card>> ListByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
+	{
+		var cardListOptions = new CardListOptions { Limit = 100 };
 
-	  var stripeListCards = new StripeList<Card> { HasMore = true };
-	  var cards = new List<Card>();
+		var stripeListCards = new StripeList<Card> { HasMore = true };
+		var cards = new List<Card>();
 
-	  while (stripeListCards.HasMore)
-	  {
-		  stripeListCards = await _cardService.ListAsync(cardListOptions, cancellationToken: cancellationToken);
-		  var customerCards = stripeListCards.Data.Where(c => string.Equals(c.Cardholder.Email, memberEmail, StringComparison.CurrentCultureIgnoreCase)).ToList();
-		  if (customerCards.Count > 0)
-		  {
-			  cards.AddRange(customerCards);
-		  }
-	  }
+		while (stripeListCards.HasMore)
+		{
+			stripeListCards = await _cardService.ListAsync(cardListOptions, cancellationToken: cancellationToken);
+			var customerCards = stripeListCards.Data.Where(c => string.Equals(c.Cardholder.Email, memberEmail, StringComparison.CurrentCultureIgnoreCase)).ToList();
+			if (customerCards.Count > 0)
+			{
+				cards.AddRange(customerCards);
+			}
+		}
 
-	  return cards;
-  }
+		return cards;
+	}
 }

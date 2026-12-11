@@ -5,5 +5,5 @@ namespace DevBetterWeb.Core.Interfaces;
 
 public interface IMemberRegistrationService
 {
-  Task<Member> RegisterMemberAsync(string userId);
+	Task<Member> RegisterMemberAsync(string userId);
 }

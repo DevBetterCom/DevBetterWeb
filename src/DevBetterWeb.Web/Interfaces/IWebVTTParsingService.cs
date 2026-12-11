@@ -1,4 +1,4 @@
-namespace DevBetterWeb.Web.Interfaces;
+﻿namespace DevBetterWeb.Web.Interfaces;
 
 public interface IWebVTTParsingService
 {

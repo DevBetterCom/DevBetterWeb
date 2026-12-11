@@ -6,74 +6,74 @@ namespace DevBetterWeb.Tests.Integration.Web;
 
 public class UserBooksUpdateModelHasReadBook
 {
-  private Book Book { get; } = GetDefaultTestBook();
+	private Book Book { get; } = GetDefaultTestBook();
 
-  private UserBooksUpdateModel GetUserBooksUpdateModel()
-  {
-    return new UserBooksUpdateModel();
-  }
+	private UserBooksUpdateModel GetUserBooksUpdateModel()
+	{
+		return new UserBooksUpdateModel();
+	}
 
-  private UserBooksUpdateModel GetUserBooksUpdateModelWithBookInBooksRead()
-  {
-    UserBooksUpdateModel updateModel = new UserBooksUpdateModel();
+	private UserBooksUpdateModel GetUserBooksUpdateModelWithBookInBooksRead()
+	{
+		UserBooksUpdateModel updateModel = new UserBooksUpdateModel();
 
-    updateModel.BooksRead.Add(Book);
+		updateModel.BooksRead.Add(Book);
 
-    return updateModel;
-  }
+		return updateModel;
+	}
 
-  [Fact]
-  public void ShouldReturnFalseIfNoBooksInBooksRead()
-  {
-    UserBooksUpdateModel updateModel = GetUserBooksUpdateModel();
+	[Fact]
+	public void ShouldReturnFalseIfNoBooksInBooksRead()
+	{
+		UserBooksUpdateModel updateModel = GetUserBooksUpdateModel();
 
-    bool hasReadBook = updateModel.HasReadBook(Book);
+		bool hasReadBook = updateModel.HasReadBook(Book);
 
-    Assert.False(hasReadBook);
-  }
+		Assert.False(hasReadBook);
+	}
 
-  [Fact]
-  public void ShouldReturnTrueIfBooksReadContainsBook()
-  {
-    UserBooksUpdateModel updateModel = GetUserBooksUpdateModelWithBookInBooksRead();
+	[Fact]
+	public void ShouldReturnTrueIfBooksReadContainsBook()
+	{
+		UserBooksUpdateModel updateModel = GetUserBooksUpdateModelWithBookInBooksRead();
 
-    bool hasReadBook = updateModel.HasReadBook(Book);
+		bool hasReadBook = updateModel.HasReadBook(Book);
 
-    Assert.True(hasReadBook);
-  }
+		Assert.True(hasReadBook);
+	}
 
-  [Fact]
-  public void ShouldReturnTrueIfBooksReadContainsBookAndAnotherBook()
-  {
-    UserBooksUpdateModel updateModel = GetUserBooksUpdateModelWithBookInBooksRead();
-    updateModel.BooksRead.Add(BookHelpers.GetDefaultTestBookWithSpecifiedTitle("C# for dummies"));
+	[Fact]
+	public void ShouldReturnTrueIfBooksReadContainsBookAndAnotherBook()
+	{
+		UserBooksUpdateModel updateModel = GetUserBooksUpdateModelWithBookInBooksRead();
+		updateModel.BooksRead.Add(BookHelpers.GetDefaultTestBookWithSpecifiedTitle("C# for dummies"));
 
-    bool hasReadBook = updateModel.HasReadBook(Book);
+		bool hasReadBook = updateModel.HasReadBook(Book);
 
-    Assert.True(hasReadBook);
-  }
+		Assert.True(hasReadBook);
+	}
 
-  [Fact]
-  public void ShouldReturnFalseIfBooksReadContainsOtherBookButNotBookPassed()
-  {
-    UserBooksUpdateModel updateModel = GetUserBooksUpdateModel();
+	[Fact]
+	public void ShouldReturnFalseIfBooksReadContainsOtherBookButNotBookPassed()
+	{
+		UserBooksUpdateModel updateModel = GetUserBooksUpdateModel();
 
-    updateModel.BooksRead.Add(new DevBetterWeb.Core.Entities.Book { Author = "Steve Smith", Title = "C# stuff", Details = "A book about c#", PurchaseUrl = "https://buyabook.com" });
+		updateModel.BooksRead.Add(new DevBetterWeb.Core.Entities.Book { Author = "Steve Smith", Title = "C# stuff", Details = "A book about c#", PurchaseUrl = "https://buyabook.com" });
 
-    bool hasReadBook = updateModel.HasReadBook(Book);
+		bool hasReadBook = updateModel.HasReadBook(Book);
 
-    Assert.False(hasReadBook);
-  }
+		Assert.False(hasReadBook);
+	}
 
-  private static Book GetDefaultTestBook()
-  {
-    return new Book
-    {
-      Title = "Book",
-      Author = "Ilyana Smith",
-      Details = "this is a book",
-      PurchaseUrl = "https://buyabook.com"
-    };
-  }
+	private static Book GetDefaultTestBook()
+	{
+		return new Book
+		{
+			Title = "Book",
+			Author = "Ilyana Smith",
+			Details = "this is a book",
+			PurchaseUrl = "https://buyabook.com"
+		};
+	}
 
 }

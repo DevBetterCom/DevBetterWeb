@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.Threading;
-using DevBetterWeb.Web.Interfaces;
-using Xunit;
-using NSubstitute;
-using NSubstitute.ReturnsExtensions;
 using System.Threading.Tasks;
 using DevBetterWeb.Core.Entities;
 using DevBetterWeb.Infrastructure.Interfaces;
+using DevBetterWeb.Web.Interfaces;
 using DevBetterWeb.Web.Pages.Leaderboard;
 using DevBetterWeb.Web.Services;
+using NSubstitute;
+using NSubstitute.ReturnsExtensions;
+using Xunit;
 
 namespace DevBetterWeb.UnitTests.Web.Services.FilteredBookDetailsTests;
 

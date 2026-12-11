@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
-using DevBetterWeb.Web.Interfaces;
-using System.Threading.Tasks;
-using DevBetterWeb.Web.Models;
-using DevBetterWeb.Web.Services;
-using Xunit;
-using NSubstitute;
 using System.Linq;
+using System.Threading.Tasks;
 using DevBetterWeb.Core;
 using DevBetterWeb.Core.Entities;
+using DevBetterWeb.Web.Interfaces;
+using DevBetterWeb.Web.Models;
+using DevBetterWeb.Web.Services;
+using NSubstitute;
+using Xunit;
 
 namespace DevBetterWeb.UnitTests.Web.Services.RankAndOrderServiceTests;
 

@@ -6,37 +6,37 @@ namespace DevBetterWeb.UnitTests.Core.Entities.MemberTests;
 
 public class MemberNew
 {
-  [Fact]
-  public void IsPrivateForDefaultConstructor()
-  {
-    var member = MemberHelpers.CreateWithDefaultConstructor();
+	[Fact]
+	public void IsPrivateForDefaultConstructor()
+	{
+		var member = MemberHelpers.CreateWithDefaultConstructor();
 
-    Assert.NotNull(member);
-  }
+		Assert.NotNull(member);
+	}
 
-  [Fact]
-  public void CreatesNoEventsWithDefaultConstructor()
-  {
-    var member = MemberHelpers.CreateWithDefaultConstructor();
+	[Fact]
+	public void CreatesNoEventsWithDefaultConstructor()
+	{
+		var member = MemberHelpers.CreateWithDefaultConstructor();
 
-    Assert.Empty(member.DomainEvents);
-  }
+		Assert.Empty(member.DomainEvents);
+	}
 
-  [Fact]
-  public void RequiresUserIdForInternalUsage()
-  {
-    var member = MemberHelpers.CreateWithInternalConstructor();
+	[Fact]
+	public void RequiresUserIdForInternalUsage()
+	{
+		var member = MemberHelpers.CreateWithInternalConstructor();
 
-    Assert.Equal(MemberHelpers.TEST_USER_ID, member.UserId);
-  }
+		Assert.Equal(MemberHelpers.TEST_USER_ID, member.UserId);
+	}
 
-  [Fact]
-  public void WithUserIdRecordsNewMemberCreatedEvent()
-  {
-    var member = MemberHelpers.CreateWithInternalConstructor();
+	[Fact]
+	public void WithUserIdRecordsNewMemberCreatedEvent()
+	{
+		var member = MemberHelpers.CreateWithInternalConstructor();
 
-    var eventCreated = (NewMemberCreatedEvent)member.DomainEvents.First();
+		var eventCreated = (NewMemberCreatedEvent)member.DomainEvents.First();
 
-    Assert.Same(member, eventCreated.Member);
-  }
+		Assert.Same(member, eventCreated.Member);
+	}
 }

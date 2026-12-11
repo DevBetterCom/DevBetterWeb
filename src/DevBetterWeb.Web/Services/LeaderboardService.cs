@@ -1,7 +1,7 @@
-﻿using DevBetterWeb.Web.Interfaces;
-using DevBetterWeb.Web.Models;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using DevBetterWeb.Web.Interfaces;
+using DevBetterWeb.Web.Models;
 
 namespace DevBetterWeb.Web.Services;
 

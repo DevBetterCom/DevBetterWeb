@@ -11,32 +11,32 @@ namespace DevBetterWeb.Web.Pages.Admin.SubscriptionPlans;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class CreateModel : PageModel
 {
-  private readonly AppDbContext _context;
+	private readonly AppDbContext _context;
 
-  public CreateModel(AppDbContext context)
-  {
-    _context = context;
-  }
+	public CreateModel(AppDbContext context)
+	{
+		_context = context;
+	}
 
-  public IActionResult OnGet()
-  {
-    return Page();
-  }
+	public IActionResult OnGet()
+	{
+		return Page();
+	}
 
-  [BindProperty]
-  public MemberSubscriptionPlan MemberSubscriptionPlan { get; set; } = new();
+	[BindProperty]
+	public MemberSubscriptionPlan MemberSubscriptionPlan { get; set; } = new();
 
-  // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD
-  public async Task<IActionResult> OnPostAsync()
-  {
-    if (!ModelState.IsValid)
-    {
-      return Page();
-    }
+	// To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD
+	public async Task<IActionResult> OnPostAsync()
+	{
+		if (!ModelState.IsValid)
+		{
+			return Page();
+		}
 
-    _context.MemberSubscriptionPlan!.Add(MemberSubscriptionPlan);
-    await _context.SaveChangesAsync();
+		_context.MemberSubscriptionPlan!.Add(MemberSubscriptionPlan);
+		await _context.SaveChangesAsync();
 
-    return RedirectToPage("./Index");
-  }
+		return RedirectToPage("./Index");
+	}
 }

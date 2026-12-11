@@ -3,7 +3,7 @@ using DevBetterWeb.Core.Entities;
 
 namespace DevBetterWeb.Core.Specs;
 
-public sealed class MemberByUserIdWithBillingActivitiesSpec : Specification<Member>, 
+public sealed class MemberByUserIdWithBillingActivitiesSpec : Specification<Member>,
 	ISingleResultSpecification<Member>
 {
 	public MemberByUserIdWithBillingActivitiesSpec(string userId)

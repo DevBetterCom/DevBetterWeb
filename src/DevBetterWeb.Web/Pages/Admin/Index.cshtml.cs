@@ -8,10 +8,10 @@ namespace DevBetterWeb.Web.Pages.Admin;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class IndexModel : PageModel
 {
-  public IndexModel(IWebHostEnvironment hostingEnvironment)
-  {
-    HostingEnvironment = hostingEnvironment;
-  }
+	public IndexModel(IWebHostEnvironment hostingEnvironment)
+	{
+		HostingEnvironment = hostingEnvironment;
+	}
 
-  public IWebHostEnvironment HostingEnvironment { get; }
+	public IWebHostEnvironment HostingEnvironment { get; }
 }

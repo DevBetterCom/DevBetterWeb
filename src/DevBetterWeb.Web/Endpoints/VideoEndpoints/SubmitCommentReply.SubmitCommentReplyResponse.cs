@@ -2,12 +2,12 @@
 
 public class SubmitCommentReplyResponse
 {
-  public bool Success { get; set; }
-  public string ResponseText { get; set; } = string.Empty;
+	public bool Success { get; set; }
+	public string ResponseText { get; set; } = string.Empty;
 
-  public SubmitCommentReplyResponse(bool success, string responseText)
-  {
-	  Success = success;
+	public SubmitCommentReplyResponse(bool success, string responseText)
+	{
+		Success = success;
 		ResponseText = responseText;
-  }
+	}
 }

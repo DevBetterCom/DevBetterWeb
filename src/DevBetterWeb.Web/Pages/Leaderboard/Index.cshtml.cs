@@ -13,15 +13,15 @@ public class IndexModel : PageModel
 {
 	private readonly ILeaderboardService _leaderboardService;
 
-  public List<BookCategoryDto> BookCategories { get; set; } = new ();
+	public List<BookCategoryDto> BookCategories { get; set; } = new();
 
-  public IndexModel(ILeaderboardService leaderboardService)
-  {
-	  _leaderboardService = leaderboardService;
-  }
+	public IndexModel(ILeaderboardService leaderboardService)
+	{
+		_leaderboardService = leaderboardService;
+	}
 
-  public async Task OnGet()
-  {
-	  BookCategories = await _leaderboardService.SetBookCategoriesAsync();
-  }
+	public async Task OnGet()
+	{
+		BookCategories = await _leaderboardService.SetBookCategoriesAsync();
+	}
 }

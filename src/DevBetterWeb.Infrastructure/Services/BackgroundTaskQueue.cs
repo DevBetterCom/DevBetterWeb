@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using DevBetterWeb.Core.Interfaces;
 
 namespace DevBetterWeb.Infrastructure.Services;
+
 public class BackgroundTaskQueue : IBackgroundTaskQueue
 {
 	private readonly ConcurrentQueue<Func<CancellationToken, ValueTask>> _workItems = new();

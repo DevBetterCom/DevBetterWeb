@@ -1,8 +1,8 @@
-﻿using System.Threading;
+﻿using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
-using System.Linq;
-using DevBetterWeb.Web.Interfaces;
 using DevBetterWeb.Infrastructure.Interfaces;
+using DevBetterWeb.Web.Interfaces;
 using DevBetterWeb.Web.Pages.Leaderboard;
 
 namespace DevBetterWeb.Web.Services;

@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
-using Flurl.Http.Testing;
-using NSubstitute;
-using Xunit;
+using System.Threading.Tasks;
 using DevBetterWeb.Web.Interfaces;
 using DevBetterWeb.Web.Services;
+using Flurl.Http.Testing;
 using NimblePros.Vimeo.Models;
-using System.Threading.Tasks;
+using NSubstitute;
 using Shouldly;
+using Xunit;
 
 namespace DevBetterWeb.UnitTests.Web.Services;
 

@@ -21,9 +21,9 @@ public class IndexModel : PageModel
 	[FromServices]
 	public ILogger<IndexModel> Logger { get; set; } = default!;
 
-  public void OnGet()
-  {
-  }
+	public void OnGet()
+	{
+	}
 
 	public async Task<IActionResult> OnPostAsync()
 	{

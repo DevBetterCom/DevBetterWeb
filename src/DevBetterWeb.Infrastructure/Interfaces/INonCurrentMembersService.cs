@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using DevBetterWeb.Core.Entities;
 
 namespace DevBetterWeb.Infrastructure.Interfaces;
+
 public interface INonCurrentMembersService
 {
 	/// <summary>

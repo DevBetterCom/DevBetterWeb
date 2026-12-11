@@ -7,7 +7,7 @@ namespace DevBetterWeb.Web.Pages.Admin.UserReports;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class IndexModel : PageModel
 {
-  public void OnGet()
-  {
-  }
+	public void OnGet()
+	{
+	}
 }

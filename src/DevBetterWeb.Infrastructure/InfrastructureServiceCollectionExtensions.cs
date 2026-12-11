@@ -32,7 +32,7 @@ public static class InfrastructureServiceCollectionExtensions
 
 		// Common Dependencies
 		services.AddScoped<IDomainEventDispatcher, MediatorDomainEventDispatcher>();
-//		services.AddScoped<IDomainEventDispatcher>(sp => sp.GetRequiredService<DomainEventDispatcher>());
+		//		services.AddScoped<IDomainEventDispatcher>(sp => sp.GetRequiredService<DomainEventDispatcher>());
 
 		services.AddScoped<IMemberRegistrationService, MemberRegistrationService>();
 		services.AddScoped<IEmailSender, DefaultEmailSender>();

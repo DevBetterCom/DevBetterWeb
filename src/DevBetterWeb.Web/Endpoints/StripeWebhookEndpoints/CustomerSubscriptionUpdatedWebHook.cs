@@ -24,7 +24,7 @@ public class CustomerSubscriptionUpdatedWebHook : EndpointBaseAsync
 	private readonly string _stripeWebHookSecretKey;
 	public CustomerSubscriptionUpdatedWebHook(
 		IAppLogger<CustomerSubscriptionDeletedWebHook> logger,
-		IOptions<StripeOptions> optionsAccessor, 
+		IOptions<StripeOptions> optionsAccessor,
 		IPaymentHandlerEventService paymentHandlerEventService,
 		IPaymentHandlerSubscription paymentHandlerSubscription,
 		IWebhookHandlerService webHookHandlerService)

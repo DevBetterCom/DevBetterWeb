@@ -75,7 +75,7 @@ public class UserProfileViewModel
 			Country = member.ShippingAddress.Country ?? valueToUseIfNull;
 			PostalCode = member.ShippingAddress.PostalCode ?? valueToUseIfNull;
 		}
-		
+
 		Birthday = member.Birthday?.ToString() ?? valueToUseIfNull;
 		BlogUrl = member.BlogUrl ?? valueToUseIfNull;
 		CodinGameUrl = member.CodinGameUrl ?? valueToUseIfNull;

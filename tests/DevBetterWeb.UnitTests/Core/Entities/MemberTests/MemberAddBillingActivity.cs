@@ -8,39 +8,39 @@ namespace DevBetterWeb.UnitTests.Core.Entities.MemberTests;
 
 public class MemberAddBillingActivity
 {
-  [Fact]
-  public void AddsBillingActivityGivenRequiredParameters()
-  {
-    Member member = MemberHelpers.CreateWithDefaultConstructor();
-    var subscriptionPlanName = Guid.NewGuid().ToString();
-    var actionVerb = BillingActivityVerb.None;
-    var billingPeriod = BillingPeriod.Month;
+	[Fact]
+	public void AddsBillingActivityGivenRequiredParameters()
+	{
+		Member member = MemberHelpers.CreateWithDefaultConstructor();
+		var subscriptionPlanName = Guid.NewGuid().ToString();
+		var actionVerb = BillingActivityVerb.None;
+		var billingPeriod = BillingPeriod.Month;
 
-    member.AddBillingActivity(subscriptionPlanName, actionVerb, billingPeriod);
+		member.AddBillingActivity(subscriptionPlanName, actionVerb, billingPeriod);
 
-    var billingActivity = member.BillingActivities[0];
+		var billingActivity = member.BillingActivities[0];
 
-    billingActivity.Details.SubscriptionPlanName.ShouldBe(subscriptionPlanName);
-    billingActivity.Details.ActionVerbPastTense.ShouldBe(actionVerb);
-    billingActivity.Details.BillingPeriod.ShouldBe(billingPeriod);
-    billingActivity.Details.MemberName.ShouldBe(member.UserFullName());
-  }
+		billingActivity.Details.SubscriptionPlanName.ShouldBe(subscriptionPlanName);
+		billingActivity.Details.ActionVerbPastTense.ShouldBe(actionVerb);
+		billingActivity.Details.BillingPeriod.ShouldBe(billingPeriod);
+		billingActivity.Details.MemberName.ShouldBe(member.UserFullName());
+	}
 
-  [Fact]
-  public void AddsBillingActivityGivenMessageAndAmount()
-  {
-    Member member = MemberHelpers.CreateWithDefaultConstructor();
-    var subscriptionPlanName = Guid.NewGuid().ToString();
-    var actionVerb = BillingActivityVerb.None;
-    var random = new Random();
-    decimal amount = random.Next() / 100;
-    var billingPeriod = BillingPeriod.Year;
+	[Fact]
+	public void AddsBillingActivityGivenMessageAndAmount()
+	{
+		Member member = MemberHelpers.CreateWithDefaultConstructor();
+		var subscriptionPlanName = Guid.NewGuid().ToString();
+		var actionVerb = BillingActivityVerb.None;
+		var random = new Random();
+		decimal amount = random.Next() / 100;
+		var billingPeriod = BillingPeriod.Year;
 
-    member.AddBillingActivity(subscriptionPlanName, actionVerb, billingPeriod, amount);
+		member.AddBillingActivity(subscriptionPlanName, actionVerb, billingPeriod, amount);
 
-    var billingActivity = member.BillingActivities[0];
+		var billingActivity = member.BillingActivities[0];
 
-    billingActivity.Details.BillingPeriod.ShouldBe(billingPeriod);
-    billingActivity.Details.Amount.ShouldBe(amount);
-  }
+		billingActivity.Details.BillingPeriod.ShouldBe(billingPeriod);
+		billingActivity.Details.Amount.ShouldBe(amount);
+	}
 }

@@ -5,10 +5,10 @@ namespace DevBetterWeb.Core.Events;
 
 public class ExceptionEvent : BaseDomainEvent
 {
-  public ExceptionEvent(Exception exception)
-  {
-	  Exception = exception;
-  }
+	public ExceptionEvent(Exception exception)
+	{
+		Exception = exception;
+	}
 
-  public Exception Exception { get; }
+	public Exception Exception { get; }
 }

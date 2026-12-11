@@ -15,7 +15,7 @@ public class CreateSubscription : EndpointBaseSync
 	private readonly IPaymentHandlerPaymentMethod _paymentHandlerPaymentMethod;
 
 	public CreateSubscription(
-		IPaymentHandlerSubscription paymentHandlerSubscription, 
+		IPaymentHandlerSubscription paymentHandlerSubscription,
 		IPaymentHandlerCustomerService paymentHandlerCustomer,
 		IPaymentHandlerPaymentMethod paymentHandlerPaymentMethod)
 	{

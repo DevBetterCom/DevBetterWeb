@@ -5,5 +5,5 @@ namespace DevBetterWeb.Core.Interfaces;
 
 public interface IMemberLookupService
 {
-  Task<Member> GetMemberByEmailAsync(string memberEmail);
+	Task<Member> GetMemberByEmailAsync(string memberEmail);
 }

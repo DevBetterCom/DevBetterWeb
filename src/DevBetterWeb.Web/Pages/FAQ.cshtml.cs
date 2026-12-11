@@ -4,7 +4,7 @@ namespace DevBetterWeb.Web.Pages;
 
 public class FAQModel : PageModel
 {
-  public void OnGet()
-  {
-  }
+	public void OnGet()
+	{
+	}
 }

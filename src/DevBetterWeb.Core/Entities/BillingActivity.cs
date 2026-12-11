@@ -6,18 +6,18 @@ namespace DevBetterWeb.Core.Entities;
 
 public class BillingActivity : BaseEntity, IAggregateRoot
 {
-  public int MemberId { get; private set; }
-  public BillingDetails Details { get; private set; }
+	public int MemberId { get; private set; }
+	public BillingDetails Details { get; private set; }
 
-  public BillingActivity(int memberId, BillingDetails details)
-  {
-    MemberId = memberId;
-    Details = details;
-  }
+	public BillingActivity(int memberId, BillingDetails details)
+	{
+		MemberId = memberId;
+		Details = details;
+	}
 
-  private BillingActivity()
-  {
-    MemberId = 0;
-    Details = new BillingDetails();
-  }
+	private BillingActivity()
+	{
+		MemberId = 0;
+		Details = new BillingDetails();
+	}
 }

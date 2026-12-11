@@ -7,26 +7,26 @@ namespace DevBetterWeb.Infrastructure.PaymentHandler.StripePaymentHandler;
 
 public class StripePaymentHandlerPriceService : IPaymentHandlerPrice
 {
-  private readonly PriceService _priceService;
+	private readonly PriceService _priceService;
 
-  public StripePaymentHandlerPriceService(PriceService priceService)
-  {
-    _priceService = priceService;
-  }
+	public StripePaymentHandlerPriceService(PriceService priceService)
+	{
+		_priceService = priceService;
+	}
 
-  public int GetPriceAmount(string subscriptionPriceId)
-  {
-    var priceObject = _priceService.Get(subscriptionPriceId);
+	public int GetPriceAmount(string subscriptionPriceId)
+	{
+		var priceObject = _priceService.Get(subscriptionPriceId);
 
-    int price = (int)priceObject.UnitAmount!;
+		int price = (int)priceObject.UnitAmount!;
 
-    return price;
-  }
+		return price;
+	}
 
-  public async Task<int> GetPriceCount()
-  {
-    var prices = await _priceService.ListAsync();
+	public async Task<int> GetPriceCount()
+	{
+		var prices = await _priceService.ListAsync();
 
-    return prices.Count();
-  }
+		return prices.Count();
+	}
 }

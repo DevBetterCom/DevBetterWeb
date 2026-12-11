@@ -5,5 +5,5 @@ namespace DevBetterWeb.Core.Interfaces;
 
 public interface IMemberSubscriptionEndedAdminEmailService
 {
-  Task SendMemberSubscriptionEndedEmailAsync(string customerEmail, Member? memberFullInfo);
+	Task SendMemberSubscriptionEndedEmailAsync(string customerEmail, Member? memberFullInfo);
 }

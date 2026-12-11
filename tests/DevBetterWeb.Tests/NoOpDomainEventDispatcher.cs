@@ -7,10 +7,10 @@ namespace DevBetterWeb.Tests;
 
 public class NoOpDomainEventDispatcher : IDomainEventDispatcher
 {
-  public Task Dispatch(BaseDomainEvent domainEvent)
-  {
-    return Task.CompletedTask;
-  }
+	public Task Dispatch(BaseDomainEvent domainEvent)
+	{
+		return Task.CompletedTask;
+	}
 
 	public Task DispatchAndClearEvents(IEnumerable<IHasDomainEvents> entitiesWithEvents)
 	{

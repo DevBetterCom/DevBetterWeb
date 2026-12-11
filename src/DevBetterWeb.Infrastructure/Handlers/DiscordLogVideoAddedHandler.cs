@@ -9,22 +9,22 @@ namespace DevBetterWeb.Core.Handlers;
 
 public class DiscordLogVideoAddedHandler : IHandle<VideoAddedEvent>
 {
-  private readonly CoachingSessionsWebhook _webhook;
+	private readonly CoachingSessionsWebhook _webhook;
 
-  public DiscordLogVideoAddedHandler(CoachingSessionsWebhook webhook)
-  {
-	  _webhook = webhook;
-  }
+	public DiscordLogVideoAddedHandler(CoachingSessionsWebhook webhook)
+	{
+		_webhook = webhook;
+	}
 
-  public static string ReturnWebhookMessageString(VideoAddedEvent domainEvent)
-  {
-    return $"Video {domainEvent.Video.Title} is added! " +
-        $"Check out the video here: https://devbetter.com/Videos/Details/{domainEvent.Video.VideoId}.";
-  }
+	public static string ReturnWebhookMessageString(VideoAddedEvent domainEvent)
+	{
+		return $"Video {domainEvent.Video.Title} is added! " +
+				$"Check out the video here: https://devbetter.com/Videos/Details/{domainEvent.Video.VideoId}.";
+	}
 
-  public Task Handle(VideoAddedEvent domainEvent, CancellationToken cancellationToken)
-  {
+	public Task Handle(VideoAddedEvent domainEvent, CancellationToken cancellationToken)
+	{
 		var message = ReturnWebhookMessageString(domainEvent);
-    return _webhook.SendAsync(message);
-  }
+		return _webhook.SendAsync(message);
+	}
 }

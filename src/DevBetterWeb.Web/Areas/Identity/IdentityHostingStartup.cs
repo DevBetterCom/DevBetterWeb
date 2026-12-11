@@ -14,39 +14,39 @@ namespace DevBetterWeb.Web.Areas.Identity;
 
 public class IdentityHostingStartup : IHostingStartup
 {
-  public void Configure(IWebHostBuilder builder)
-  {
+	public void Configure(IWebHostBuilder builder)
+	{
 
 
 		builder.ConfigureServices((context, services) =>
-    {
+		{
 			if (context.HostingEnvironment.IsEnvironment("Testing"))
 			{
 				return;
 			}
 			services.AddDbContext<IdentityDbContext>((provider, options) =>
-                  options.UseSqlServer(
-                      context.Configuration.GetConnectionString("DefaultConnection"))
+									options.UseSqlServer(
+											context.Configuration.GetConnectionString("DefaultConnection"))
 														.AddMetronomeDbTracking(provider)
 			);
 
-      services.AddIdentity<ApplicationUser, IdentityRole>(x =>
-                      {
-                  x.SignIn.RequireConfirmedEmail = true;
-                })
-                  .AddEntityFrameworkStores<IdentityDbContext>()
-                  .AddDefaultTokenProviders();
+			services.AddIdentity<ApplicationUser, IdentityRole>(x =>
+											{
+												x.SignIn.RequireConfirmedEmail = true;
+											})
+									.AddEntityFrameworkStores<IdentityDbContext>()
+									.AddDefaultTokenProviders();
 
-      services.ConfigureApplicationCookie(options =>
-              {
-          options.Cookie.Name = "DevBetterAuth";
-          options.LoginPath = $"/Identity/Account/Login";
-          options.LogoutPath = $"/Identity/Account/Logout";
-          options.AccessDeniedPath = $"/Identity/Account/AccessDenied";
-        });
+			services.ConfigureApplicationCookie(options =>
+							{
+								options.Cookie.Name = "DevBetterAuth";
+								options.LoginPath = $"/Identity/Account/Login";
+								options.LogoutPath = $"/Identity/Account/Logout";
+								options.AccessDeniedPath = $"/Identity/Account/AccessDenied";
+							});
 
-      services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>,
-                  UserClaimsPrincipalFactory<ApplicationUser, IdentityRole>>();
-    });
-  }
+			services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>,
+									UserClaimsPrincipalFactory<ApplicationUser, IdentityRole>>();
+		});
+	}
 }

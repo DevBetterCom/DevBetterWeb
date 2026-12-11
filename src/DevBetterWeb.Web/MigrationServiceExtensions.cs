@@ -3,7 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DevBetterWeb.Web;
 
-public static class MigrationServiceExtensions {
+public static class MigrationServiceExtensions
+{
 
 	/// <summary>
 	/// Local migrations run when the app is in a docker-compose container or when the Aspire
@@ -14,12 +15,12 @@ public static class MigrationServiceExtensions {
 
 	public static async Task ApplyLocalMigrationAsync<TContext>(
 		this ILocalMigrationService<TContext> migrationService,
-		string                                environmentName,
+		string environmentName,
 		bool shouldApplyMigrations)
 		where TContext : DbContext
 	{
 		if (environmentName is not "Development"
-		    || !shouldApplyMigrations)
+				|| !shouldApplyMigrations)
 		{
 			return;
 		}

@@ -9,7 +9,7 @@ public class ValidDiscordUsernameAttributeShould
 	public void GiveFalseIfHas1Character()
 	{
 		var attribute = new ValidDiscordUsernameAttribute();
-		
+
 		var input = "a";
 		var isValid = attribute.IsValid(input);
 

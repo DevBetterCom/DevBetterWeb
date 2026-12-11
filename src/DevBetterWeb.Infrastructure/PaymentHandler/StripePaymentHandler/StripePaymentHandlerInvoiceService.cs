@@ -6,62 +6,62 @@ namespace DevBetterWeb.Infrastructure.PaymentHandler.StripePaymentHandler;
 
 public class StripePaymentHandlerInvoiceService : IPaymentHandlerInvoice
 {
-  private readonly InvoiceService _invoiceService;
+	private readonly InvoiceService _invoiceService;
 
-  public StripePaymentHandlerInvoiceService(InvoiceService invoiceService)
-  {
-    _invoiceService = invoiceService;
-  }
+	public StripePaymentHandlerInvoiceService(InvoiceService invoiceService)
+	{
+		_invoiceService = invoiceService;
+	}
 
-  public string GetBillingReason(string json)
-  {
-    var stripeEvent = EventUtility.ParseEvent(json);
-    var invoice = stripeEvent.Data.Object as Invoice;
+	public string GetBillingReason(string json)
+	{
+		var stripeEvent = EventUtility.ParseEvent(json);
+		var invoice = stripeEvent.Data.Object as Invoice;
 
-    var billingReason = invoice!.BillingReason;
+		var billingReason = invoice!.BillingReason;
 
-    return billingReason;
-  }
+		return billingReason;
+	}
 
-  public string GetCustomerId(string json)
-  {
-    var stripeEvent = EventUtility.ParseEvent(json);
-    var invoice = stripeEvent.Data.Object as Invoice;
+	public string GetCustomerId(string json)
+	{
+		var stripeEvent = EventUtility.ParseEvent(json);
+		var invoice = stripeEvent.Data.Object as Invoice;
 
-    var customerId = invoice!.Customer.Id;
+		var customerId = invoice!.Customer.Id;
 
-    return customerId;
-  }
+		return customerId;
+	}
 
-  public decimal GetPaymentAmount(string json)
-  {
-    var stripeEvent = EventUtility.ParseEvent(json);
-    var invoice = stripeEvent.Data.Object as Invoice;
+	public decimal GetPaymentAmount(string json)
+	{
+		var stripeEvent = EventUtility.ParseEvent(json);
+		var invoice = stripeEvent.Data.Object as Invoice;
 
-    var amount = (decimal)invoice!.Total;
+		var amount = (decimal)invoice!.Total;
 
-    return amount;
-  }
+		return amount;
+	}
 
-  public string GetSubscriptionId(string json)
-  {
-    var stripeEvent = EventUtility.ParseEvent(json);
-    var invoice = stripeEvent.Data.Object as Invoice;
+	public string GetSubscriptionId(string json)
+	{
+		var stripeEvent = EventUtility.ParseEvent(json);
+		var invoice = stripeEvent.Data.Object as Invoice;
 
-    var subscriptionId = invoice!.Parent?.SubscriptionDetails?.SubscriptionId ?? string.Empty;
+		var subscriptionId = invoice!.Parent?.SubscriptionDetails?.SubscriptionId ?? string.Empty;
 
-    return subscriptionId;
-  }
+		return subscriptionId;
+	}
 
-  public PaidInvoiceDetails GetInvoiceDetails(string invoiceId)
-  {
-    var invoice = _invoiceService.Get(invoiceId);
+	public PaidInvoiceDetails GetInvoiceDetails(string invoiceId)
+	{
+		var invoice = _invoiceService.Get(invoiceId);
 
-    return new PaidInvoiceDetails(
-      invoice.Id,
-      invoice.Parent?.SubscriptionDetails?.SubscriptionId ?? string.Empty,
-      invoice.BillingReason,
-      invoice.Status,
-      invoice.Total);
-  }
+		return new PaidInvoiceDetails(
+			invoice.Id,
+			invoice.Parent?.SubscriptionDetails?.SubscriptionId ?? string.Empty,
+			invoice.BillingReason,
+			invoice.Status,
+			invoice.Total);
+	}
 }

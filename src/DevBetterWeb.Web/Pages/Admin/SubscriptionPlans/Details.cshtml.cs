@@ -12,28 +12,28 @@ namespace DevBetterWeb.Web.Pages.Admin.SubscriptionPlans;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class DetailsModel : PageModel
 {
-  private readonly AppDbContext _context;
+	private readonly AppDbContext _context;
 
-  public DetailsModel(AppDbContext context)
-  {
-    _context = context;
-  }
+	public DetailsModel(AppDbContext context)
+	{
+		_context = context;
+	}
 
-  public MemberSubscriptionPlan? MemberSubscriptionPlan { get; set; }
+	public MemberSubscriptionPlan? MemberSubscriptionPlan { get; set; }
 
-  public async Task<IActionResult> OnGetAsync(int? id)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnGetAsync(int? id)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
+		MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
 
-    if (MemberSubscriptionPlan == null)
-    {
-      return NotFound();
-    }
-    return Page();
-  }
+		if (MemberSubscriptionPlan == null)
+		{
+			return NotFound();
+		}
+		return Page();
+	}
 }

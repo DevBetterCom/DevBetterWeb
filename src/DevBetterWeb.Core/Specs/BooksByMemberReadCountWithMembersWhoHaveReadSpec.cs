@@ -5,13 +5,13 @@ namespace DevBetterWeb.Core.Specs;
 
 public sealed class BooksByMemberReadCountWithMembersWhoHaveReadSpec : Specification<Book>
 {
-  public BooksByMemberReadCountWithMembersWhoHaveReadSpec()
-  {
-    Query
-	    .OrderByDescending(book => book.MembersWhoHaveRead!.Count)
-      .ThenBy(book => book.Title ?? "");
-    Query
-	    .Include(book => book.MembersWhoHaveRead)
-	    .Include(book => book.BookCategory);
+	public BooksByMemberReadCountWithMembersWhoHaveReadSpec()
+	{
+		Query
+			.OrderByDescending(book => book.MembersWhoHaveRead!.Count)
+			.ThenBy(book => book.Title ?? "");
+		Query
+			.Include(book => book.MembersWhoHaveRead)
+			.Include(book => book.BookCategory);
 	}
 }

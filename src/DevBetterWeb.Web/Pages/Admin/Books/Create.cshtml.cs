@@ -33,7 +33,7 @@ public class CreateModel : PageModel
 		IRepository<BookCategory> bookCategoryRepository,
 		IMapper mapper
 		)
-  {
+	{
 		_memberRepository = memberRepository;
 		_userManager = userManager;
 		_bookRepository = bookRepository;
@@ -41,24 +41,24 @@ public class CreateModel : PageModel
 		_mapper = mapper;
 	}
 
-  public async Task<IActionResult> OnGetAsync()
-  {
+	public async Task<IActionResult> OnGetAsync()
+	{
 		BookCategories = _mapper.Map<List<BookCategoryDto>>(await _bookCategoryRepository.ListAsync());
 
 		return Page();
-  }
+	}
 
-  [BindProperty]
-  public BookViewModel? Book { get; set; }
-  public async Task<IActionResult> OnPostAsync()
-  {
+	[BindProperty]
+	public BookViewModel? Book { get; set; }
+	public async Task<IActionResult> OnPostAsync()
+	{
 		BookCategories = _mapper.Map<List<BookCategoryDto>>(await _bookCategoryRepository.ListAsync());
 
 		if (!ModelState.IsValid)
-    {
-      return Page();
-    }
-    if (Book == null) return Page();
+		{
+			return Page();
+		}
+		if (Book == null) return Page();
 
 		var currentUserName = User.Identity!.Name;
 		var applicationUser = await _userManager.FindByNameAsync(currentUserName!);
@@ -67,20 +67,20 @@ public class CreateModel : PageModel
 		var member = await _memberRepository.FirstOrDefaultAsync(spec);
 
 		var bookEntity = new Book
-    {
-      Author = Book.Author,
-      Details = Book.Details,
-      PurchaseUrl = Book.PurchaseUrl,
-      Title = Book.Title,
+		{
+			Author = Book.Author,
+			Details = Book.Details,
+			PurchaseUrl = Book.PurchaseUrl,
+			Title = Book.Title,
 			BookCategoryId = Book.BookCategoryId,
 			MemberWhoUploadId = member!.Id
-    };
+		};
 
-    var bookAddedEvent = new NewBookCreatedEvent(bookEntity);
-    bookEntity.AddDomainEvent(bookAddedEvent);
+		var bookAddedEvent = new NewBookCreatedEvent(bookEntity);
+		bookEntity.AddDomainEvent(bookAddedEvent);
 
-    await _bookRepository.AddAsync(bookEntity);
+		await _bookRepository.AddAsync(bookEntity);
 
-    return RedirectToPage("./Index");
-  }
+		return RedirectToPage("./Index");
+	}
 }

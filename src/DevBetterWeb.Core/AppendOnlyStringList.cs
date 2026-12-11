@@ -5,20 +5,20 @@ namespace DevBetterWeb.Core;
 
 public class AppendOnlyStringList : IEnumerable<string>
 {
-  private List<string> _messages = new();
+	private List<string> _messages = new();
 
-  public IEnumerator<string> GetEnumerator()
-  {
-    return _messages.GetEnumerator();
-  }
+	public IEnumerator<string> GetEnumerator()
+	{
+		return _messages.GetEnumerator();
+	}
 
-  public void Append(string message)
-  {
-    _messages.Add(message);
-  }
+	public void Append(string message)
+	{
+		_messages.Add(message);
+	}
 
-  IEnumerator IEnumerable.GetEnumerator()
-  {
-    return _messages.GetEnumerator();
-  }
+	IEnumerator IEnumerable.GetEnumerator()
+	{
+		return _messages.GetEnumerator();
+	}
 }

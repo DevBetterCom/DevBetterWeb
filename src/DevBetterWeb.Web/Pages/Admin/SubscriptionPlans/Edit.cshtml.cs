@@ -16,73 +16,73 @@ namespace DevBetterWeb.Web.Pages.Admin.SubscriptionPlans;
 
 public class EditModel : PageModel
 {
-  private readonly AppDbContext _context;
+	private readonly AppDbContext _context;
 
-  public EditModel(AppDbContext context)
-  {
-    _context = context;
-  }
+	public EditModel(AppDbContext context)
+	{
+		_context = context;
+	}
 
-  [BindProperty]
-  public MemberSubscriptionPlanDetails? Details { get; set; }
-  public MemberSubscriptionPlan? MemberSubscriptionPlan { get; set; }
+	[BindProperty]
+	public MemberSubscriptionPlanDetails? Details { get; set; }
+	public MemberSubscriptionPlan? MemberSubscriptionPlan { get; set; }
 
-  public async Task<IActionResult> OnGetAsync(int? id)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnGetAsync(int? id)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
+		MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
 
-    if (MemberSubscriptionPlan == null)
-    {
-      return NotFound();
-    }
+		if (MemberSubscriptionPlan == null)
+		{
+			return NotFound();
+		}
 
-    Details = MemberSubscriptionPlan.Details;
+		Details = MemberSubscriptionPlan.Details;
 
-    return Page();
-  }
+		return Page();
+	}
 
-  // To protect from overposting attacks, enable the specific properties you want to bind to.
-  // For more details, see https://aka.ms/RazorPagesCRUD.
-  public async Task<IActionResult> OnPostAsync(int? id)
-  {
-    if (!ModelState.IsValid)
-    {
-      return Page();
-    }
+	// To protect from overposting attacks, enable the specific properties you want to bind to.
+	// For more details, see https://aka.ms/RazorPagesCRUD.
+	public async Task<IActionResult> OnPostAsync(int? id)
+	{
+		if (!ModelState.IsValid)
+		{
+			return Page();
+		}
 
-    MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
-	
-    Guard.Against.Null(MemberSubscriptionPlan, nameof(MemberSubscriptionPlan));
-    MemberSubscriptionPlan.Details = Details!;
+		MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
 
-    _context.Attach(MemberSubscriptionPlan).State = EntityState.Modified;
+		Guard.Against.Null(MemberSubscriptionPlan, nameof(MemberSubscriptionPlan));
+		MemberSubscriptionPlan.Details = Details!;
 
-    try
-    {
-      await _context.SaveChangesAsync();
-    }
-    catch (DbUpdateConcurrencyException)
-    {
-      if (!MemberSubscriptionPlanExists(MemberSubscriptionPlan!.Id))
-      {
-        return NotFound();
-      }
-      else
-      {
-        throw;
-      }
-    }
+		_context.Attach(MemberSubscriptionPlan).State = EntityState.Modified;
 
-    return RedirectToPage("./Index");
-  }
+		try
+		{
+			await _context.SaveChangesAsync();
+		}
+		catch (DbUpdateConcurrencyException)
+		{
+			if (!MemberSubscriptionPlanExists(MemberSubscriptionPlan!.Id))
+			{
+				return NotFound();
+			}
+			else
+			{
+				throw;
+			}
+		}
 
-  private bool MemberSubscriptionPlanExists(int id)
-  {
-    return _context.MemberSubscriptionPlan!.Any(e => e.Id == id);
-  }
+		return RedirectToPage("./Index");
+	}
+
+	private bool MemberSubscriptionPlanExists(int id)
+	{
+		return _context.MemberSubscriptionPlan!.Any(e => e.Id == id);
+	}
 }

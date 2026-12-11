@@ -1,7 +1,7 @@
-﻿using DevBetterWeb.Web.Models;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using System.Threading;
+using System.Threading.Tasks;
+using DevBetterWeb.Web.Models;
 using DevBetterWeb.Web.Pages.Leaderboard;
 
 namespace DevBetterWeb.Web.Interfaces;

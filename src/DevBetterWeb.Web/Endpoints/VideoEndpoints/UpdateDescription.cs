@@ -5,9 +5,9 @@ using DevBetterWeb.Core;
 using DevBetterWeb.Core.Entities;
 using DevBetterWeb.Core.Interfaces;
 using DevBetterWeb.Core.Specs;
-using Microsoft.AspNetCore.Mvc;
 using DevBetterWeb.Web.Pages.Admin.Videos;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using NimblePros.Vimeo.VideoServices;
 
 namespace DevBetterWeb.Web.Endpoints;

@@ -1,14 +1,14 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using DevBetterWeb.Web.Interfaces;
 using DevBetterWeb.Web.Models;
 using DevBetterWeb.Web.Services;
-using Xunit;
 using NSubstitute;
-using System.Threading;
-using System.Threading.Tasks;
-using System;
-using System.Linq;
 using NSubstitute.ExceptionExtensions;
+using Xunit;
 
 namespace DevBetterWeb.UnitTests.Web.Services.LeaderboardServiceTests;
 
