@@ -16,7 +16,6 @@ using DevBetterWeb.Web;
 using DevBetterWeb.Web.Areas.Identity;
 using DevBetterWeb.Web.Interfaces;
 using DevBetterWeb.Web.Models;
-using Microsoft.Extensions.Options;
 using DevBetterWeb.Web.Services;
 using GoogleReCaptcha.V3;
 using GoogleReCaptcha.V3.Interface;
@@ -28,6 +27,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
 using NimblePros.Metronome;
 using Serilog;
@@ -201,7 +201,15 @@ var app = builder.Build();
 
 if (!ApiSettings.IsConfigured(app.Services.GetRequiredService<IOptions<ApiSettings>>().Value.ApiKey))
 {
-	app.Logger.LogWarning("ApiSettings:ApiKey is not configured (empty or placeholder). Uploader API key access is disabled.");
+	const string apiKeyNotConfiguredMessage = "ApiSettings:ApiKey is not configured (empty or placeholder). Uploader API key access is disabled.";
+	if (isProduction)
+	{
+		app.Logger.LogError(apiKeyNotConfiguredMessage);
+	}
+	else
+	{
+		app.Logger.LogWarning(apiKeyNotConfiguredMessage);
+	}
 }
 
 if (app.Environment.IsDevelopment())

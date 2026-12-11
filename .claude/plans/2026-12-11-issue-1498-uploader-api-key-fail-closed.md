@@ -36,8 +36,21 @@ passes. The repo placeholder `"[api key string goes here]"` also works as a key 
 - [x] `ApiSettings.IsConfigured` theory
 
 ## Phase 4: Independent review
-- [ ] A separate agent reviews the full diff against the issue
-- [ ] Fix all significant findings, or note here why one was skipped
+- [x] A separate agent reviews the full diff against the issue. It found no bypass: all 7 endpoints go through the filter, and nothing else checks the key.
+- [x] Fix all significant findings, or note here why one was skipped
+  - Fixed: the startup message is logged as an **error** in Production and a warning elsewhere.
+  - Fixed: the `using` added to Program.cs was out of order.
+  - Fixed: added tests for a whitespace header, a duplicated header, and the role path with the placeholder config.
+  - Not fixed (deployment, not code): the uploader client lives outside this repo. Before deploying, a maintainer must
+    confirm that prod sets a strong, non-placeholder key and that the uploader sends it with the **exact same case**.
+    The old comparison ignored case.
+  - Not fixed (fails closed anyway): a configured key with leading or trailing whitespace counts as configured but can never match.
+  - Not fixed: no key-strength or minimum-length rule (it could break an existing prod key), and no test for the startup log.
 
 ## Phase 5: Final verification
-- [ ] `dotnet BuildTestFormat.cs` runs clean (build, all tests, format)
+- [x] `dotnet BuildTestFormat.cs`: restore and build pass; all 502 tests pass (AppHost 5, Functional 19,
+      Testimonials 101, Tests 159, Unit 218).
+- [ ] **Format step fails, but the failures were already there:** `dotnet format --verify-no-changes` flags about 486 files
+      across the repo that this change doesn't touch (spaces vs tabs, EOL, IMPORTS, IDE0161). None of the flagged lines
+      come from this change. `dotnet format --include` on the new and changed files passes, and Program.cs has the same
+      31 flagged lines as on `main`, all outside the edited hunks. Fixing the whole repo is out of scope for this PR.
