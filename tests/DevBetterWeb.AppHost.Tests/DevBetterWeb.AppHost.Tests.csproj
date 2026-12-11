@@ -20,6 +20,6 @@
 		</PackageReference>
 	</ItemGroup>
 	<ItemGroup>
-		<ProjectReference Include="..\..\src\DevBetterWeb.AppHost\DevBetterWeb.AppHost.csproj" />
+		<ProjectReference Include="..\..\src\DevBetterWeb.AppHost\DevBetterWeb.AppHost.csproj" IsAspireProjectResource="true" />
 	</ItemGroup>
 </Project>
