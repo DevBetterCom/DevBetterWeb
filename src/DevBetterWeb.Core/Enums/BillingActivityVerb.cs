@@ -2,9 +2,9 @@
 
 public enum BillingActivityVerb
 {
-  Subscribed,
-  Renewed,
-  Cancelled,
-  Ended,
-  None
+	Subscribed,
+	Renewed,
+	Cancelled,
+	Ended,
+	None
 }

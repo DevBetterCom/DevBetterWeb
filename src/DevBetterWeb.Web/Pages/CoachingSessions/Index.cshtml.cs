@@ -22,11 +22,11 @@ public class IndexModel : PageModel
 		_coachingSessionRepository = coachingSessionRepository;
 	}
 
-  public IList<CoachingSessionDto> CoachingSessions { get; set; } = new List<CoachingSessionDto>();
+	public IList<CoachingSessionDto> CoachingSessions { get; set; } = new List<CoachingSessionDto>();
 
-  public async Task OnGetAsync()
-  {
-	  var coachingSessionEntity = await _coachingSessionRepository.ListAsync();
-    CoachingSessions = _mapper.Map<List<CoachingSessionDto>>(coachingSessionEntity);
-  }
+	public async Task OnGetAsync()
+	{
+		var coachingSessionEntity = await _coachingSessionRepository.ListAsync();
+		CoachingSessions = _mapper.Map<List<CoachingSessionDto>>(coachingSessionEntity);
+	}
 }

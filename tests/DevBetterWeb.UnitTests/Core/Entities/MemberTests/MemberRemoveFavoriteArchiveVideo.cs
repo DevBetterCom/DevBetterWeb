@@ -7,40 +7,40 @@ namespace DevBetterWeb.UnitTests.Core.Entities.MemberTests;
 
 public class MemberRemoveFavoriteArchiveVideo
 {
-  private readonly int _validArchiveVideoId = 456;
+	private readonly int _validArchiveVideoId = 456;
 
-  [Fact]
-  public void ShouldDoNothingGivenFavoriteArchiveVideoNotInFavoriteArchiveVideos()
-  {
-    var member = MemberHelpers.CreateWithInternalConstructor();
-	var existingArchiveVideo = new ArchiveVideo
-    {
-      Id = _validArchiveVideoId,
-    };
-    member.AddFavoriteArchiveVideo(existingArchiveVideo);
-    int expectedCount = member.FavoriteArchiveVideos.Count();
+	[Fact]
+	public void ShouldDoNothingGivenFavoriteArchiveVideoNotInFavoriteArchiveVideos()
+	{
+		var member = MemberHelpers.CreateWithInternalConstructor();
+		var existingArchiveVideo = new ArchiveVideo
+		{
+			Id = _validArchiveVideoId,
+		};
+		member.AddFavoriteArchiveVideo(existingArchiveVideo);
+		int expectedCount = member.FavoriteArchiveVideos.Count();
 
-    var nonexistingArchiveVideo = new ArchiveVideo
-    {
-      Id = _validArchiveVideoId + 1,
-    };
-    member.RemoveFavoriteArchiveVideo(nonexistingArchiveVideo);
+		var nonexistingArchiveVideo = new ArchiveVideo
+		{
+			Id = _validArchiveVideoId + 1,
+		};
+		member.RemoveFavoriteArchiveVideo(nonexistingArchiveVideo);
 
-    member.FavoriteArchiveVideos.Count().ShouldBe(expectedCount);
-  }
+		member.FavoriteArchiveVideos.Count().ShouldBe(expectedCount);
+	}
 
-  [Fact]
-  public void ShouldRemoveFavoriteArchiveVideoGivenExistingFavoriteArchiveVideo()
-  {
-    var member = MemberHelpers.CreateWithInternalConstructor();
-	var archiveVideo = new ArchiveVideo
-    {
-      Id = _validArchiveVideoId,
-    };
-    member.AddFavoriteArchiveVideo(archiveVideo);
+	[Fact]
+	public void ShouldRemoveFavoriteArchiveVideoGivenExistingFavoriteArchiveVideo()
+	{
+		var member = MemberHelpers.CreateWithInternalConstructor();
+		var archiveVideo = new ArchiveVideo
+		{
+			Id = _validArchiveVideoId,
+		};
+		member.AddFavoriteArchiveVideo(archiveVideo);
 
 		member.RemoveFavoriteArchiveVideo(archiveVideo);
-    
-    member.FavoriteArchiveVideos.ShouldBeEmpty();
-  }
+
+		member.FavoriteArchiveVideos.ShouldBeEmpty();
+	}
 }

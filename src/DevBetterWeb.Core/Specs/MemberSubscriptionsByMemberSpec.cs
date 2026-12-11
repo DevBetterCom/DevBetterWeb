@@ -5,11 +5,11 @@ namespace DevBetterWeb.Core.Specs;
 
 public class MemberSubscriptionsByMemberSpec : Specification<MemberSubscription>
 {
-  public MemberSubscriptionsByMemberSpec(int memberId)
-  {
-    Query
-      .Where(subscription => subscription.MemberId == memberId)
-      .OrderBy(subscription => subscription.Dates.StartDate);
-  }
+	public MemberSubscriptionsByMemberSpec(int memberId)
+	{
+		Query
+			.Where(subscription => subscription.MemberId == memberId)
+			.OrderBy(subscription => subscription.Dates.StartDate);
+	}
 }
 

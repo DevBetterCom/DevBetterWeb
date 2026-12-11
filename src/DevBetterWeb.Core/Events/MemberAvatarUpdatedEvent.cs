@@ -5,10 +5,10 @@ namespace DevBetterWeb.Core.Events;
 
 public class MemberAvatarUpdatedEvent : BaseDomainEvent
 {
-  public MemberAvatarUpdatedEvent(Member member)
-  {
-    Member = member;
-  }
+	public MemberAvatarUpdatedEvent(Member member)
+	{
+		Member = member;
+	}
 
-  public Member Member { get; }
+	public Member Member { get; }
 }

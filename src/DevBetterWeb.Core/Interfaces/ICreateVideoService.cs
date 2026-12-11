@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using NimblePros.Vimeo.VideoTusService;
 
 namespace DevBetterWeb.Core.Interfaces;
+
 public interface ICreateVideoService
 {
 	Task<string> StartAsync(string videoName, long videoSize, string domain, CancellationToken cancellationToken = default);

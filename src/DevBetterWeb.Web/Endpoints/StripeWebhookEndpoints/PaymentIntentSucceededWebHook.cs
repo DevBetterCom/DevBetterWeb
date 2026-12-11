@@ -20,7 +20,7 @@ public class PaymentIntentSucceededWebHook : EndpointBaseAsync
 	private readonly IAppLogger<InvoicePaidWebHook> _logger;
 
 	public PaymentIntentSucceededWebHook(
-		IAppLogger<InvoicePaidWebHook> logger, 
+		IAppLogger<InvoicePaidWebHook> logger,
 		IOptions<StripeOptions> optionsAccessor)
 	{
 		Guard.Against.Null(optionsAccessor, nameof(optionsAccessor));

@@ -6,12 +6,12 @@ namespace DevBetterWeb.Core.Events;
 
 public class MemberAddressUpdatedEvent : BaseDomainEvent
 {
-  public MemberAddressUpdatedEvent(Member member, Address? oldAddress)
-  {
-    Member = member;
-    OldAddress = oldAddress;
-  }
+	public MemberAddressUpdatedEvent(Member member, Address? oldAddress)
+	{
+		Member = member;
+		OldAddress = oldAddress;
+	}
 
-  public Member Member { get; }
-  public Address? OldAddress { get; }
+	public Member Member { get; }
+	public Address? OldAddress { get; }
 }

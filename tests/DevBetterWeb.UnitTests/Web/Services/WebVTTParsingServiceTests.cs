@@ -1,6 +1,6 @@
-using Xunit;
-using DevBetterWeb.Web.Services;
+﻿using DevBetterWeb.Web.Services;
 using Shouldly;
+using Xunit;
 
 namespace DevBetterWeb.UnitTests.Web.Services;
 

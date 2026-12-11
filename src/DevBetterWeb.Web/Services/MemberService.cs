@@ -1,10 +1,10 @@
-﻿using DevBetterWeb.Core.Specs;
-using DevBetterWeb.Core;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using DevBetterWeb.Core;
 using DevBetterWeb.Core.Entities;
 using DevBetterWeb.Core.Interfaces;
+using DevBetterWeb.Core.Specs;
 using DevBetterWeb.Infrastructure.Identity.Data;
 using DevBetterWeb.Infrastructure.Interfaces;
 using DevBetterWeb.Web.Interfaces;

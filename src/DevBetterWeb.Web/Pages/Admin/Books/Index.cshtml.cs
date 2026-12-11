@@ -18,17 +18,17 @@ public class IndexModel : PageModel
 	private readonly IRepository<Book> _bookRepository;
 
 	public IndexModel(IMapper mapper, IRepository<Book> bookRepository)
-  {
+	{
 		_mapper = mapper;
 		_bookRepository = bookRepository;
 	}
 
-  public IList<BookViewModel>? Books { get; set; }
+	public IList<BookViewModel>? Books { get; set; }
 
-  public async Task OnGetAsync()
-  {
+	public async Task OnGetAsync()
+	{
 		var spec = new BooksWithMemberUploadedSpec();
 		var books = await _bookRepository.ListAsync(spec);
 		Books = _mapper.Map<List<BookViewModel>>(books);
-  }
+	}
 }

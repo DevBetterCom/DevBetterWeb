@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +10,7 @@ using NimblePros.Vimeo.FolderServices;
 using NimblePros.Vimeo.Models;
 
 namespace DevBetterWeb.Core.Services;
+
 public class AddCreatedVideoToFolderService : IAddCreatedVideoToFolderService
 {
 	private readonly GetFolderService _getFolderService;

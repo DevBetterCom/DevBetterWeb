@@ -16,41 +16,41 @@ public class DeleteModel : PageModel
 	private readonly IMapper _mapper;
 	private readonly IRepository<CoachingSession> _coachingSessionRepository;
 
-  public DeleteModel(IMapper mapper, IRepository<CoachingSession> coachingSessionRepository)
-  {
-	  _mapper = mapper;
-	  _coachingSessionRepository = coachingSessionRepository;
-  }
+	public DeleteModel(IMapper mapper, IRepository<CoachingSession> coachingSessionRepository)
+	{
+		_mapper = mapper;
+		_coachingSessionRepository = coachingSessionRepository;
+	}
 
-  protected class DeleteVideoModel
-  {
-    public int Id { get; set; }
-  }
+	protected class DeleteVideoModel
+	{
+		public int Id { get; set; }
+	}
 
-  public CoachingSessionDto? CoachingSessionToDelete { get; set; }
+	public CoachingSessionDto? CoachingSessionToDelete { get; set; }
 
-  public async Task<IActionResult> OnGetAsync(int id)
-  {
-    var coachingSession = await _coachingSessionRepository.GetByIdAsync(id);
+	public async Task<IActionResult> OnGetAsync(int id)
+	{
+		var coachingSession = await _coachingSessionRepository.GetByIdAsync(id);
 
-    if (coachingSession == null)
-    {
-      return NotFound();
-    }
+		if (coachingSession == null)
+		{
+			return NotFound();
+		}
 
-    CoachingSessionToDelete = _mapper.Map<CoachingSessionDto>(coachingSession);
-    return Page();
-  }
+		CoachingSessionToDelete = _mapper.Map<CoachingSessionDto>(coachingSession);
+		return Page();
+	}
 
-  public async Task<IActionResult> OnPostAsync(int id)
-  {
-	  var coachingSession = await _coachingSessionRepository.GetByIdAsync(id);
+	public async Task<IActionResult> OnPostAsync(int id)
+	{
+		var coachingSession = await _coachingSessionRepository.GetByIdAsync(id);
 
 		if (coachingSession != null)
-    {
+		{
 			await _coachingSessionRepository.DeleteAsync(coachingSession);
 		}
 
-    return RedirectToPage("./Index");
-  }
+		return RedirectToPage("./Index");
+	}
 }

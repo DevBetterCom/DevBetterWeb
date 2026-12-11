@@ -5,10 +5,10 @@ namespace DevBetterWeb.Core.Events;
 
 public class NewBookCreatedEvent : BaseDomainEvent
 {
-  public NewBookCreatedEvent(Book book)
-  {
-    Book = book;
-  }
+	public NewBookCreatedEvent(Book book)
+	{
+		Book = book;
+	}
 
-  public Book Book { get; }
+	public Book Book { get; }
 }

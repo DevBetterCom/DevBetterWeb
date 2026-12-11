@@ -5,9 +5,9 @@ namespace DevBetterWeb.Core.Specs;
 
 public class ArchiveVideoWithVideoIdSpec : Specification<ArchiveVideo>
 {
-  public ArchiveVideoWithVideoIdSpec()
-  {
-    Query
-      .Where(s => !string.IsNullOrEmpty(s.VideoId));
-  }
+	public ArchiveVideoWithVideoIdSpec()
+	{
+		Query
+			.Where(s => !string.IsNullOrEmpty(s.VideoId));
+	}
 }

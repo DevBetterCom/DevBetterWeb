@@ -5,9 +5,9 @@ namespace DevBetterWeb.Core.Specs;
 
 public sealed class ArchiveVideoByVideoIdSpec : Specification<ArchiveVideo>, ISingleResultSpecification<ArchiveVideo>
 {
-  public ArchiveVideoByVideoIdSpec(string videoId)
-  {
-    Query
-      .Where(x => x.VideoId == videoId);
-  }
+	public ArchiveVideoByVideoIdSpec(string videoId)
+	{
+		Query
+			.Where(x => x.VideoId == videoId);
+	}
 }

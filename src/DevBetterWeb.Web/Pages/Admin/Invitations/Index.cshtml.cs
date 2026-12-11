@@ -15,21 +15,21 @@ namespace DevBetterWeb.Web.Pages.Admin.Invitations;
 public class IndexModel : PageModel
 {
 	public IList<InvitationDto> Invitations { get; set; } = new List<InvitationDto>();
-	
-  private readonly IRepository<Invitation> _invitationRepository;
-  private readonly IMapper _mapper;
 
-  public IndexModel(IRepository<Invitation> invitationRepository, IMapper mapper)
-  {
-    _invitationRepository = invitationRepository;
-    _mapper = mapper;
-  }
+	private readonly IRepository<Invitation> _invitationRepository;
+	private readonly IMapper _mapper;
 
-  public async Task<IActionResult> OnGetAsync()
-  {
-	  var invitations = await _invitationRepository.ListAsync();
-	  Invitations = _mapper.Map<List<InvitationDto>>(invitations);
+	public IndexModel(IRepository<Invitation> invitationRepository, IMapper mapper)
+	{
+		_invitationRepository = invitationRepository;
+		_mapper = mapper;
+	}
 
-	  return Page();
-  }
+	public async Task<IActionResult> OnGetAsync()
+	{
+		var invitations = await _invitationRepository.ListAsync();
+		Invitations = _mapper.Map<List<InvitationDto>>(invitations);
+
+		return Page();
+	}
 }

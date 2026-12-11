@@ -13,207 +13,207 @@ namespace DevBetterWeb.Infrastructure.PaymentHandler.StripePaymentHandler;
 
 public class StripePaymentHandlerSubscriptionService : IPaymentHandlerSubscription
 {
-  private readonly SubscriptionService _subscriptionService;
-  private readonly CustomerService _customerService;
-  private readonly IPaymentHandlerSubscriptionCreationService _paymentHandlerSubscriptionCreationService;
-  private readonly IRepository<Invitation> _invitationRepository;
-  private readonly IAppLogger<StripePaymentHandlerSubscriptionService> _logger;
+	private readonly SubscriptionService _subscriptionService;
+	private readonly CustomerService _customerService;
+	private readonly IPaymentHandlerSubscriptionCreationService _paymentHandlerSubscriptionCreationService;
+	private readonly IRepository<Invitation> _invitationRepository;
+	private readonly IAppLogger<StripePaymentHandlerSubscriptionService> _logger;
 
-  public StripePaymentHandlerSubscriptionService(SubscriptionService subscriptionService,
-    CustomerService customerService,
-    IPaymentHandlerSubscriptionCreationService paymentHandlerSubscriptionCreationService,
-    IRepository<Invitation> invitationRepository,
-    IAppLogger<StripePaymentHandlerSubscriptionService> logger)
-  {
-    _subscriptionService = subscriptionService;
-    _customerService = customerService;
-    _paymentHandlerSubscriptionCreationService = paymentHandlerSubscriptionCreationService;
-    _invitationRepository = invitationRepository;
-    _logger = logger;
-  }
+	public StripePaymentHandlerSubscriptionService(SubscriptionService subscriptionService,
+		CustomerService customerService,
+		IPaymentHandlerSubscriptionCreationService paymentHandlerSubscriptionCreationService,
+		IRepository<Invitation> invitationRepository,
+		IAppLogger<StripePaymentHandlerSubscriptionService> logger)
+	{
+		_subscriptionService = subscriptionService;
+		_customerService = customerService;
+		_paymentHandlerSubscriptionCreationService = paymentHandlerSubscriptionCreationService;
+		_invitationRepository = invitationRepository;
+		_logger = logger;
+	}
 
-  public async Task CancelSubscriptionAtPeriodEnd(string customerEmail)
-  {
-    var subscriptionId = await GetSubscriptionIdForEmailAsync(customerEmail);
+	public async Task CancelSubscriptionAtPeriodEnd(string customerEmail)
+	{
+		var subscriptionId = await GetSubscriptionIdForEmailAsync(customerEmail);
 
-    var subscriptionCancelOptions = new SubscriptionUpdateOptions
-    {
-      CancelAtPeriodEnd = true,
-    };
+		var subscriptionCancelOptions = new SubscriptionUpdateOptions
+		{
+			CancelAtPeriodEnd = true,
+		};
 
-    await _subscriptionService.UpdateAsync(subscriptionId, subscriptionCancelOptions);
-  }
+		await _subscriptionService.UpdateAsync(subscriptionId, subscriptionCancelOptions);
+	}
 
-  private async Task<string> GetSubscriptionIdForEmailAsync(string customerEmail)
-  {
-    var spec = new InactiveInvitationByEmailSpec(customerEmail);
-    var invite = await _invitationRepository.FirstOrDefaultAsync(spec);
+	private async Task<string> GetSubscriptionIdForEmailAsync(string customerEmail)
+	{
+		var spec = new InactiveInvitationByEmailSpec(customerEmail);
+		var invite = await _invitationRepository.FirstOrDefaultAsync(spec);
 
-    if (invite != null && !string.IsNullOrEmpty(invite.PaymentHandlerSubscriptionId))
-    {
-      return invite.PaymentHandlerSubscriptionId;
-    }
+		if (invite != null && !string.IsNullOrEmpty(invite.PaymentHandlerSubscriptionId))
+		{
+			return invite.PaymentHandlerSubscriptionId;
+		}
 
-    _logger.LogWarning($"No inactive invitation with a valid subscription ID found for {customerEmail}. Falling back to Stripe customer lookup.");
+		_logger.LogWarning($"No inactive invitation with a valid subscription ID found for {customerEmail}. Falling back to Stripe customer lookup.");
 
-    var customerListOptions = new CustomerListOptions
-    {
-      Email = customerEmail.ToLower(),
-      Limit = 1,
-    };
-    var customers = await _customerService.ListAsync(customerListOptions);
-    if (customers.Data.Count == 0)
-    {
-      throw new InvitationNotFoundException(customerEmail);
-    }
+		var customerListOptions = new CustomerListOptions
+		{
+			Email = customerEmail.ToLower(),
+			Limit = 1,
+		};
+		var customers = await _customerService.ListAsync(customerListOptions);
+		if (customers.Data.Count == 0)
+		{
+			throw new InvitationNotFoundException(customerEmail);
+		}
 
-    var customerId = customers.Data[0].Id;
-    var subscriptionListOptions = new SubscriptionListOptions
-    {
-      Customer = customerId,
-      Status = "active",
-      Limit = 1,
-    };
-    var subscriptions = await _subscriptionService.ListAsync(subscriptionListOptions);
-    if (subscriptions.Data.Count == 0)
-    {
-      throw new InvitationNotFoundException(customerEmail);
-    }
+		var customerId = customers.Data[0].Id;
+		var subscriptionListOptions = new SubscriptionListOptions
+		{
+			Customer = customerId,
+			Status = "active",
+			Limit = 1,
+		};
+		var subscriptions = await _subscriptionService.ListAsync(subscriptionListOptions);
+		if (subscriptions.Data.Count == 0)
+		{
+			throw new InvitationNotFoundException(customerEmail);
+		}
 
-    return subscriptions.Data[0].Id;
-  }
+		return subscriptions.Data[0].Id;
+	}
 
-  public IPaymentHandlerSubscriptionDTO CreateSubscription(string customerId, string priceId, string paymentMethodId)
-  {
-    var dto = _paymentHandlerSubscriptionCreationService.SetUpSubscription(customerId, priceId, paymentMethodId);
-    return dto;
-  }
+	public IPaymentHandlerSubscriptionDTO CreateSubscription(string customerId, string priceId, string paymentMethodId)
+	{
+		var dto = _paymentHandlerSubscriptionCreationService.SetUpSubscription(customerId, priceId, paymentMethodId);
+		return dto;
+	}
 
-  public IPaymentHandlerSubscriptionDTO CreateSubscriptionError(string errorMessage)
-  {
-    var subscriptionError = new StripePaymentHandlerSubscriptionDTO(errorMessage);
-    return subscriptionError;
-  }
+	public IPaymentHandlerSubscriptionDTO CreateSubscriptionError(string errorMessage)
+	{
+		var subscriptionError = new StripePaymentHandlerSubscriptionDTO(errorMessage);
+		return subscriptionError;
+	}
 
-  public bool GetCancelAtPeriodEnd(string subscriptionId)
-  {
-    var subscription = GetSubscription(subscriptionId);
+	public bool GetCancelAtPeriodEnd(string subscriptionId)
+	{
+		var subscription = GetSubscription(subscriptionId);
 
-    var cancelAtPeriodEnd = subscription.CancelAtPeriodEnd;
+		var cancelAtPeriodEnd = subscription.CancelAtPeriodEnd;
 
-    return cancelAtPeriodEnd;
-  }
+		return cancelAtPeriodEnd;
+	}
 
-  public string GetCustomerId(string subscriptionId)
-  {
-    Guard.Against.NullOrEmpty(subscriptionId, nameof(subscriptionId));
-    var subscription = GetSubscription(subscriptionId);
+	public string GetCustomerId(string subscriptionId)
+	{
+		Guard.Against.NullOrEmpty(subscriptionId, nameof(subscriptionId));
+		var subscription = GetSubscription(subscriptionId);
 
-    var customerId = subscription.CustomerId;
+		var customerId = subscription.CustomerId;
 
-    return customerId;
-  }
+		return customerId;
+	}
 
-  public decimal GetSubscriptionAmount(string subscriptionId)
-  {
-    Guard.Against.NullOrEmpty(subscriptionId, nameof(subscriptionId));
-    var subscription = GetSubscription(subscriptionId);
+	public decimal GetSubscriptionAmount(string subscriptionId)
+	{
+		Guard.Against.NullOrEmpty(subscriptionId, nameof(subscriptionId));
+		var subscription = GetSubscription(subscriptionId);
 
-    decimal? amount = subscription?.Items?.GetEnumerator()?.Current?.Price?.UnitAmountDecimal;
+		decimal? amount = subscription?.Items?.GetEnumerator()?.Current?.Price?.UnitAmountDecimal;
 
-    return amount ?? 0;
-  }
+		return amount ?? 0;
+	}
 
-  public DateTimeRange GetDateTimeRange(string subscriptionId)
-  {
-    var subscription = GetSubscription(subscriptionId);
+	public DateTimeRange GetDateTimeRange(string subscriptionId)
+	{
+		var subscription = GetSubscription(subscriptionId);
 
-    var startDate = GetStartDate(subscription);
-    var endDate = GetEndDate(subscription);
+		var startDate = GetStartDate(subscription);
+		var endDate = GetEndDate(subscription);
 
-    var dateTimeRange = new DateTimeRange(startDate, endDate);
+		var dateTimeRange = new DateTimeRange(startDate, endDate);
 
-    return dateTimeRange;
-  }
+		return dateTimeRange;
+	}
 
-  public DateTime GetEndDate(string subscriptionId)
-  {
-    var subscription = GetSubscription(subscriptionId);
+	public DateTime GetEndDate(string subscriptionId)
+	{
+		var subscription = GetSubscription(subscriptionId);
 
-    var endDate = GetEndDate(subscription);
+		var endDate = GetEndDate(subscription);
 
-    return endDate;
-  }
+		return endDate;
+	}
 
-  public string GetStatus(string subscriptionId)
-  {
-    var subscription = GetSubscription(subscriptionId);
+	public string GetStatus(string subscriptionId)
+	{
+		var subscription = GetSubscription(subscriptionId);
 
-    var status = subscription.Status;
+		var status = subscription.Status;
 
-    return status;
-  }
+		return status;
+	}
 
-  public BillingPeriod GetBillingPeriod(string subscriptionId)
-  {
-    var subscription = GetSubscription(subscriptionId);
+	public BillingPeriod GetBillingPeriod(string subscriptionId)
+	{
+		var subscription = GetSubscription(subscriptionId);
 
-    var billingPeriod = GetSubscriptionBillingInterval(subscription);
+		var billingPeriod = GetSubscriptionBillingInterval(subscription);
 
-    return billingPeriod;
-  }
+		return billingPeriod;
+	}
 
-  private BillingPeriod GetSubscriptionBillingInterval(Subscription subscription)
-  {
-    var item = subscription.Items.Data[0];
-    var period = item.Price.Recurring.Interval;
+	private BillingPeriod GetSubscriptionBillingInterval(Subscription subscription)
+	{
+		var item = subscription.Items.Data[0];
+		var period = item.Price.Recurring.Interval;
 
-    if (period == "month")
-    {
-      return BillingPeriod.Month;
-    }
-    if (period == "year")
-    {
-      return BillingPeriod.Year;
-    }
-    throw new InvalidBillingPeriodException();
-  }
+		if (period == "month")
+		{
+			return BillingPeriod.Month;
+		}
+		if (period == "year")
+		{
+			return BillingPeriod.Year;
+		}
+		throw new InvalidBillingPeriodException();
+	}
 
-  private DateTime GetEndDate(Subscription subscription)
-  {
-    DateTime endDate = subscription.Items.Data[0].CurrentPeriodEnd;
+	private DateTime GetEndDate(Subscription subscription)
+	{
+		DateTime endDate = subscription.Items.Data[0].CurrentPeriodEnd;
 
-    return endDate;
-  }
+		return endDate;
+	}
 
-  private DateTime GetStartDate(Subscription subscription)
-  {
-    DateTime startDate = subscription.Items.Data[0].CurrentPeriodStart;
+	private DateTime GetStartDate(Subscription subscription)
+	{
+		DateTime startDate = subscription.Items.Data[0].CurrentPeriodStart;
 
-    return startDate;
-  }
+		return startDate;
+	}
 
-  private Subscription GetSubscription(string subscriptionId)
-  {
-    Guard.Against.NullOrEmpty(subscriptionId, nameof(subscriptionId));
-    var subscription = _subscriptionService.Get(subscriptionId);
+	private Subscription GetSubscription(string subscriptionId)
+	{
+		Guard.Against.NullOrEmpty(subscriptionId, nameof(subscriptionId));
+		var subscription = _subscriptionService.Get(subscriptionId);
 
-    return subscription;
-  }
+		return subscription;
+	}
 
-  public string GetAssociatedProductName(string subscriptionId)
-  {
-    var subscription = _subscriptionService.Get(subscriptionId); // direct call to Stripe
+	public string GetAssociatedProductName(string subscriptionId)
+	{
+		var subscription = _subscriptionService.Get(subscriptionId); // direct call to Stripe
 
-    var item = subscription.Items.Data[0];
-    var productNickname = item.Price.Nickname; // what if this is null?
+		var item = subscription.Items.Data[0];
+		var productNickname = item.Price.Nickname; // what if this is null?
 
-    if (String.IsNullOrEmpty(productNickname))
-    {
-      _logger.LogWarning($"Product Nickname from Stripe for subscription Id {subscriptionId} was null or empty!");
-      productNickname = "Default";
-    }
+		if (String.IsNullOrEmpty(productNickname))
+		{
+			_logger.LogWarning($"Product Nickname from Stripe for subscription Id {subscriptionId} was null or empty!");
+			productNickname = "Default";
+		}
 
-    return productNickname;
-  }
+		return productNickname;
+	}
 }

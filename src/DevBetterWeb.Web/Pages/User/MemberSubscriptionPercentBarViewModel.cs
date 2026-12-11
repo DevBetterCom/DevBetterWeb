@@ -2,16 +2,16 @@
 
 public class MemberSubscriptionPercentBarViewModel
 {
-  public int Percentage { get; set; }
+	public int Percentage { get; set; }
 
-  public MemberSubscriptionPercentBarViewModel(int percentage)
-  {
-    Percentage = percentage;
-  }
+	public MemberSubscriptionPercentBarViewModel(int percentage)
+	{
+		Percentage = percentage;
+	}
 
-  public string GetPercentageWithPercent()
-  {
-    var percentageWithPercent = $"{Percentage}%";
-    return percentageWithPercent;
-  }
+	public string GetPercentageWithPercent()
+	{
+		var percentageWithPercent = $"{Percentage}%";
+		return percentageWithPercent;
+	}
 }

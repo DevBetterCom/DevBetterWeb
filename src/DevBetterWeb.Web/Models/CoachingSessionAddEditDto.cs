@@ -4,6 +4,6 @@ namespace DevBetterWeb.Web.Models;
 
 public class CoachingSessionAddEditDto
 {
-  public int? Id { get; set; }
-  public string StartAt { get; set; } = String.Empty;
+	public int? Id { get; set; }
+	public string StartAt { get; set; } = String.Empty;
 }

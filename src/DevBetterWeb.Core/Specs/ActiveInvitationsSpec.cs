@@ -5,8 +5,8 @@ namespace DevBetterWeb.Core.Specs;
 
 public class ActiveInvitationsSpec : Specification<Invitation>
 {
-  public ActiveInvitationsSpec()
-  {
-    Query.Where(invite => invite.Active);
-  }
+	public ActiveInvitationsSpec()
+	{
+		Query.Where(invite => invite.Active);
+	}
 }

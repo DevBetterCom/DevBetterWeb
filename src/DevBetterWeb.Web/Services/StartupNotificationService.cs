@@ -14,25 +14,25 @@ public class StartupNotificationService : IHostedService
 	private readonly IMediator _mediator;
 	private readonly ILogger<StartupNotificationService> _logger;
 
-  public StartupNotificationService(IMediator mediator,
-      ILogger<StartupNotificationService> logger)
-  {
+	public StartupNotificationService(IMediator mediator,
+			ILogger<StartupNotificationService> logger)
+	{
 		_mediator = mediator;
 		_logger = logger;
-  }
+	}
 
-  public async Task StartAsync(CancellationToken cancellationToken)
-  {
-    _logger.LogInformation("StartupNotificationService.StartAsync called");
-    //if (!_notificationSent)
-    //{
-    await _mediator.Publish(new AppStartedEvent(DateTime.Now));
-    //  _notificationSent = true;
-    //}
-  }
+	public async Task StartAsync(CancellationToken cancellationToken)
+	{
+		_logger.LogInformation("StartupNotificationService.StartAsync called");
+		//if (!_notificationSent)
+		//{
+		await _mediator.Publish(new AppStartedEvent(DateTime.Now));
+		//  _notificationSent = true;
+		//}
+	}
 
-  public Task StopAsync(CancellationToken cancellationToken)
-  {
-    return Task.CompletedTask;
-  }
+	public Task StopAsync(CancellationToken cancellationToken)
+	{
+		return Task.CompletedTask;
+	}
 }

@@ -5,7 +5,7 @@ namespace DevBetterWeb.Web.Models;
 public class StripeInvoiceDto
 {
 	public string Id { get; set; } = string.Empty;
-	public string InvoicePdf  { get; set; } = string.Empty;
+	public string InvoicePdf { get; set; } = string.Empty;
 	public string Number { get; set; } = string.Empty;
 	public bool IsPaid { get; set; }
 	public bool IsPaidOutOfBand { get; set; }

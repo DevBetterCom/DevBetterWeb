@@ -11,47 +11,47 @@ namespace DevBetterWeb.Web.Pages.Admin.SubscriptionPlans;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class DeleteModel : PageModel
 {
-  private readonly DevBetterWeb.Infrastructure.Data.AppDbContext _context;
+	private readonly DevBetterWeb.Infrastructure.Data.AppDbContext _context;
 
-  public DeleteModel(DevBetterWeb.Infrastructure.Data.AppDbContext context)
-  {
-    _context = context;
-  }
+	public DeleteModel(DevBetterWeb.Infrastructure.Data.AppDbContext context)
+	{
+		_context = context;
+	}
 
-  [BindProperty]
-  public MemberSubscriptionPlan? MemberSubscriptionPlan { get; set; }
+	[BindProperty]
+	public MemberSubscriptionPlan? MemberSubscriptionPlan { get; set; }
 
-  public async Task<IActionResult> OnGetAsync(int? id)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnGetAsync(int? id)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
+		MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.AsQueryable().FirstOrDefaultAsync(m => m.Id == id);
 
-    if (MemberSubscriptionPlan == null)
-    {
-      return NotFound();
-    }
-    return Page();
-  }
+		if (MemberSubscriptionPlan == null)
+		{
+			return NotFound();
+		}
+		return Page();
+	}
 
-  public async Task<IActionResult> OnPostAsync(int? id)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnPostAsync(int? id)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.FindAsync(id);
+		MemberSubscriptionPlan = await _context.MemberSubscriptionPlan!.FindAsync(id);
 
-    if (MemberSubscriptionPlan != null)
-    {
-      _context.MemberSubscriptionPlan.Remove(MemberSubscriptionPlan);
-      await _context.SaveChangesAsync();
-    }
+		if (MemberSubscriptionPlan != null)
+		{
+			_context.MemberSubscriptionPlan.Remove(MemberSubscriptionPlan);
+			await _context.SaveChangesAsync();
+		}
 
-    return RedirectToPage("./Index");
-  }
+		return RedirectToPage("./Index");
+	}
 }

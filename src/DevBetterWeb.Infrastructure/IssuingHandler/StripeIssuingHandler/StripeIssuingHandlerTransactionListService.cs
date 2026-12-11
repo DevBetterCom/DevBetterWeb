@@ -18,32 +18,32 @@ public class StripeIssuingHandlerTransactionListService : IIssuingHandlerTransac
 		_issuingHandlerCardListService = issuingHandlerCardListService;
 	}
 
-  public async Task<List<Transaction>> ListAsync(CancellationToken cancellationToken = default)
-  {
-	  var transactionListOptions = new TransactionListOptions { Limit = 100 };
+	public async Task<List<Transaction>> ListAsync(CancellationToken cancellationToken = default)
+	{
+		var transactionListOptions = new TransactionListOptions { Limit = 100 };
 
-	  var transactions = new List<Transaction>();
-	  var stripeListTransactions = new StripeList<Transaction> { HasMore = true };
+		var transactions = new List<Transaction>();
+		var stripeListTransactions = new StripeList<Transaction> { HasMore = true };
 
-	  while (stripeListTransactions.HasMore)
-	  {
+		while (stripeListTransactions.HasMore)
+		{
 			stripeListTransactions = await _transactionService.ListAsync(transactionListOptions, cancellationToken: cancellationToken);
 			transactions.AddRange(stripeListTransactions.Data);
 		}
-		
+
 
 		return transactions;
-  }
+	}
 
-  public async Task<List<Transaction>> ListByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
-  {
+	public async Task<List<Transaction>> ListByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
+	{
 		var cards = await _issuingHandlerCardListService.ListByEmailAsync(memberEmail, cancellationToken);
 
 		var transactions = new List<Transaction>();
 		foreach (var card in cards)
 		{
 			var stripeListTransactions = new StripeList<Transaction> { HasMore = true };
-			var transactionListOptions = new TransactionListOptions { Limit = 100, Cardholder = card.Cardholder.Name};
+			var transactionListOptions = new TransactionListOptions { Limit = 100, Cardholder = card.Cardholder.Name };
 			while (stripeListTransactions.HasMore)
 			{
 				stripeListTransactions = await _transactionService.ListAsync(transactionListOptions, cancellationToken: cancellationToken);
@@ -52,5 +52,5 @@ public class StripeIssuingHandlerTransactionListService : IIssuingHandlerTransac
 		}
 
 		return transactions;
-  }
+	}
 }

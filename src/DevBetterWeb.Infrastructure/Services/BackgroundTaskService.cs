@@ -7,6 +7,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace DevBetterWeb.Infrastructure.Services;
+
 public class BackgroundTaskService : BackgroundService
 {
 	private readonly IBackgroundTaskQueue _taskQueue;

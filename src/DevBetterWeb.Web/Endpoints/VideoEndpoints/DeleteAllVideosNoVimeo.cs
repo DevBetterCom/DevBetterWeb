@@ -2,8 +2,8 @@
 using System.Threading.Tasks;
 using Ardalis.ApiEndpoints;
 using DevBetterWeb.Core.Interfaces;
-using Microsoft.AspNetCore.Mvc;
 using DevBetterWeb.Web.CustomAttributes;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DevBetterWeb.Web.Endpoints;
 

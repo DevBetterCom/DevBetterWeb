@@ -6,8 +6,8 @@ namespace DevBetterWeb.Web.MappingProfiles;
 
 public class InvitationProfile : Profile
 {
-  public InvitationProfile()
-  {
-    CreateMap<Invitation, InvitationDto>().ReverseMap();
-  }
+	public InvitationProfile()
+	{
+		CreateMap<Invitation, InvitationDto>().ReverseMap();
+	}
 }

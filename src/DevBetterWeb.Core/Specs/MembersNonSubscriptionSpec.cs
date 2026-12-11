@@ -6,10 +6,10 @@ namespace DevBetterWeb.Core.Specs;
 
 public sealed class MembersNonSubscriptionSpec : Specification<Member>
 {
-  public MembersNonSubscriptionSpec(List<string> usersIdWithoutMemberRole)
-  {
-    Query
-      .Where(member => usersIdWithoutMemberRole.Contains(member.UserId));
-  }
+	public MembersNonSubscriptionSpec(List<string> usersIdWithoutMemberRole)
+	{
+		Query
+			.Where(member => usersIdWithoutMemberRole.Contains(member.UserId));
+	}
 }
 

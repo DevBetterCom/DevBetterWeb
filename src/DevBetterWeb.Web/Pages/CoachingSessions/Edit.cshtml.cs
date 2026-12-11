@@ -17,15 +17,15 @@ public class EditModel : PageModel
 	private readonly IMapper _mapper;
 	private readonly IRepository<CoachingSession> _coachingSessionRepository;
 
-  public EditModel(
+	public EditModel(
 		IMapper mapper,
-	  IRepository<CoachingSession> coachingSessionRepository)
-  {
-	  _mapper = mapper;
-	  _coachingSessionRepository = coachingSessionRepository;
-  }
+		IRepository<CoachingSession> coachingSessionRepository)
+	{
+		_mapper = mapper;
+		_coachingSessionRepository = coachingSessionRepository;
+	}
 
-  [BindProperty] public CoachingSessionAddEditDto CoachingSessionModel { get; set; } = new CoachingSessionAddEditDto();
+	[BindProperty] public CoachingSessionAddEditDto CoachingSessionModel { get; set; } = new CoachingSessionAddEditDto();
 
 	public async Task<IActionResult> OnGetAsync(int id, int? startTime = null)
 	{

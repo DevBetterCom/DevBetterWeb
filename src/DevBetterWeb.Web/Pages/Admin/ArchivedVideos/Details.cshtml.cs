@@ -18,69 +18,69 @@ namespace DevBetterWeb.Web.Pages.Admin.ArchivedVideos;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS_MEMBERS)]
 public class DetailsModel : PageModel
 {
-  private readonly IConfiguration _configuration;
-  private readonly IRepository<ArchiveVideo> _videoRepository;
+	private readonly IConfiguration _configuration;
+	private readonly IRepository<ArchiveVideo> _videoRepository;
 
-  public DetailsModel(IConfiguration configuration,
-      IRepository<ArchiveVideo> videoRepository)
-  {
-    _configuration = configuration;
-    _videoRepository = videoRepository;
-  }
+	public DetailsModel(IConfiguration configuration,
+			IRepository<ArchiveVideo> videoRepository)
+	{
+		_configuration = configuration;
+		_videoRepository = videoRepository;
+	}
 
-  public ArchiveVideoDetailsDTO? ArchiveVideoDetails { get; set; }
-  public int? StartTime { get; set; }
+	public ArchiveVideoDetailsDTO? ArchiveVideoDetails { get; set; }
+	public int? StartTime { get; set; }
 
-  public class ArchiveVideoDetailsDTO
-  {
-    public int Id { get; set; }
-    [Required]
-    public string? Title { get; set; }
+	public class ArchiveVideoDetailsDTO
+	{
+		public int Id { get; set; }
+		[Required]
+		public string? Title { get; set; }
 
-    [DisplayName(DisplayConstants.ArchivedVideo.DateCreated)]
-    public DateTimeOffset DateCreated { get; set; }
+		[DisplayName(DisplayConstants.ArchivedVideo.DateCreated)]
+		public DateTimeOffset DateCreated { get; set; }
 
-    [DisplayName(DisplayConstants.ArchivedVideo.VideoUrl)]
-    public string? VideoUrl { get; set; }
+		[DisplayName(DisplayConstants.ArchivedVideo.VideoUrl)]
+		public string? VideoUrl { get; set; }
 
-    public List<QuestionViewModel> Questions { get; set; } = new List<QuestionViewModel>();
-  }
+		public List<QuestionViewModel> Questions { get; set; } = new List<QuestionViewModel>();
+	}
 
-  public async Task<IActionResult> OnGetAsync(int? id, int? startTime = null)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnGetAsync(int? id, int? startTime = null)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    StartTime = startTime;
+		StartTime = startTime;
 
-    var spec = new ArchiveVideoWithQuestionsSpec(id.Value);
-    var archiveVideoEntity = await _videoRepository.FirstOrDefaultAsync(spec);
+		var spec = new ArchiveVideoWithQuestionsSpec(id.Value);
+		var archiveVideoEntity = await _videoRepository.FirstOrDefaultAsync(spec);
 
-    if (archiveVideoEntity == null)
-    {
-      return NotFound();
-    }
+		if (archiveVideoEntity == null)
+		{
+			return NotFound();
+		}
 
-    string videoUrl = _configuration["videoUrlPrefix"] + archiveVideoEntity.VideoUrl;
+		string videoUrl = _configuration["videoUrlPrefix"] + archiveVideoEntity.VideoUrl;
 
-    ArchiveVideoDetails = new ArchiveVideoDetailsDTO
-    {
-      DateCreated = archiveVideoEntity.DateCreated,
-      Title = archiveVideoEntity.Title,
-      VideoUrl = videoUrl,
-      Id = archiveVideoEntity.Id
-    };
+		ArchiveVideoDetails = new ArchiveVideoDetailsDTO
+		{
+			DateCreated = archiveVideoEntity.DateCreated,
+			Title = archiveVideoEntity.Title,
+			VideoUrl = videoUrl,
+			Id = archiveVideoEntity.Id
+		};
 
-    //ArchiveVideoDetails.Questions.AddRange(
-    //    archiveVideoEntity.Questions
-    //        .Select(q => new QuestionViewModel
-    //        {
-    //          QuestionText = q.QuestionText,
-    //          CreatedAt = q.CreatedAt
-				//		}));
+		//ArchiveVideoDetails.Questions.AddRange(
+		//    archiveVideoEntity.Questions
+		//        .Select(q => new QuestionViewModel
+		//        {
+		//          QuestionText = q.QuestionText,
+		//          CreatedAt = q.CreatedAt
+		//		}));
 
-    return Page();
-  }
+		return Page();
+	}
 }

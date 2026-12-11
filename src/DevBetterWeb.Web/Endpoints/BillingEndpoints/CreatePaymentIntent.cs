@@ -35,7 +35,7 @@ public class CreatePaymentIntent : EndpointBaseSync
 		}
 		catch (Exception e)
 		{
-			return BadRequest(new PaymentIntentCreateResponse(e.Message)); 
+			return BadRequest(new PaymentIntentCreateResponse(e.Message));
 		}
 	}
 }

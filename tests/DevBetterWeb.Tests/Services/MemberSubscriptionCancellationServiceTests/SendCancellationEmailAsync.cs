@@ -6,13 +6,13 @@ namespace DevBetterWeb.Tests.Services.MemberSubscriptionCancellationServiceTests
 
 public class SendCancellationEmailAsync : MemberSubscriptionCancellationServiceTest
 {
-  private readonly string _email = "TestEmail";
+	private readonly string _email = "TestEmail";
 
-  [Fact]
-  public async Task SendsEmail()
-  {
-    await _memberCancellationService.SendCancellationEmailAsync(_email);
+	[Fact]
+	public async Task SendsEmail()
+	{
+		await _memberCancellationService.SendCancellationEmailAsync(_email);
 
-    await _emailService.Received(1).SendEmailAsync(_email, Arg.Any<string>(), Arg.Any<string>());
-  }
+		await _emailService.Received(1).SendEmailAsync(_email, Arg.Any<string>(), Arg.Any<string>());
+	}
 }

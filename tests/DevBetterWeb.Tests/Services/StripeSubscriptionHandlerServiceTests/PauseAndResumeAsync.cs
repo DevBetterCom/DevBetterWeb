@@ -1,4 +1,4 @@
-using System.Threading;
+﻿using System.Threading;
 using System.Threading.Tasks;
 using DevBetterWeb.Infrastructure.SubscriptionHandler.StripeSubscriptionHandler;
 using NSubstitute;

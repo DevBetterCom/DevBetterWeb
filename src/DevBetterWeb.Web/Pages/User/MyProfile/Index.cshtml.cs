@@ -16,63 +16,63 @@ namespace DevBetterWeb.Web.Pages.User.MyProfile;
 public class IndexModel : PageModel
 {
 #nullable disable
-  [BindProperty]
-  public UserProfileViewModel UserProfileViewModel { get; set; }
-  public string AvatarUrl { get; set; }
-  public string UserId { get; set; }
+	[BindProperty]
+	public UserProfileViewModel UserProfileViewModel { get; set; }
+	public string AvatarUrl { get; set; }
+	public string UserId { get; set; }
 
-  public List<Book> Books { get; set; } = new List<Book>();
+	public List<Book> Books { get; set; } = new List<Book>();
 
-  public string AlumniProgressPercentage { get; set; }
-  public MemberSubscriptionPercentBarViewModel Model { get; set; }
+	public string AlumniProgressPercentage { get; set; }
+	public MemberSubscriptionPercentBarViewModel Model { get; set; }
 
 #nullable enable
 
-  private readonly UserManager<ApplicationUser> _userManager;
-  private readonly IMemberRegistrationService _memberRegistrationService;
-  private readonly IRepository<Member> _memberRepository;
-  private readonly IRepository<Book> _bookRepository;
-  private readonly IMemberSubscriptionPeriodCalculationsService _memberSubscriptionPeriodCalculationsService;
+	private readonly UserManager<ApplicationUser> _userManager;
+	private readonly IMemberRegistrationService _memberRegistrationService;
+	private readonly IRepository<Member> _memberRepository;
+	private readonly IRepository<Book> _bookRepository;
+	private readonly IMemberSubscriptionPeriodCalculationsService _memberSubscriptionPeriodCalculationsService;
 
-  public IndexModel(UserManager<ApplicationUser> userManager,
-      IMemberRegistrationService memberRegistrationService,
-      IRepository<Member> memberRepository,
-      IRepository<Book> bookRepository,
-      IMemberSubscriptionPeriodCalculationsService memberSubscriptionPeriodCalculationsService)
-  {
-    _userManager = userManager;
-    _memberRegistrationService = memberRegistrationService;
-    _memberRepository = memberRepository;
-    _bookRepository = bookRepository;
-    _memberSubscriptionPeriodCalculationsService = memberSubscriptionPeriodCalculationsService;
-  }
+	public IndexModel(UserManager<ApplicationUser> userManager,
+			IMemberRegistrationService memberRegistrationService,
+			IRepository<Member> memberRepository,
+			IRepository<Book> bookRepository,
+			IMemberSubscriptionPeriodCalculationsService memberSubscriptionPeriodCalculationsService)
+	{
+		_userManager = userManager;
+		_memberRegistrationService = memberRegistrationService;
+		_memberRepository = memberRepository;
+		_bookRepository = bookRepository;
+		_memberSubscriptionPeriodCalculationsService = memberSubscriptionPeriodCalculationsService;
+	}
 
-  public async Task OnGetAsync()
-  {
-    var currentUserName = User.Identity!.Name;
-    var applicationUser = await _userManager.FindByNameAsync(currentUserName!);
-    AvatarUrl = string.Format(Constants.AVATAR_IMGURL_FORMAT_STRING, applicationUser!.Id);
-    UserId = applicationUser.Id;
+	public async Task OnGetAsync()
+	{
+		var currentUserName = User.Identity!.Name;
+		var applicationUser = await _userManager.FindByNameAsync(currentUserName!);
+		AvatarUrl = string.Format(Constants.AVATAR_IMGURL_FORMAT_STRING, applicationUser!.Id);
+		UserId = applicationUser.Id;
 
-    var spec = new MemberByUserIdWithBooksReadAndMemberSubscriptionsSpec(applicationUser.Id);
+		var spec = new MemberByUserIdWithBooksReadAndMemberSubscriptionsSpec(applicationUser.Id);
 		Member? member = await _memberRepository.FirstOrDefaultAsync(spec);
 
-    if (member == null)
-    {
-      member = await _memberRegistrationService.RegisterMemberAsync(applicationUser.Id);
-    }
+		if (member == null)
+		{
+			member = await _memberRegistrationService.RegisterMemberAsync(applicationUser.Id);
+		}
 
-    Books = await _bookRepository.ListAsync();
+		Books = await _bookRepository.ListAsync();
 
-    int percentage = _memberSubscriptionPeriodCalculationsService.GetPercentageProgressToAlumniStatus(member);
+		int percentage = _memberSubscriptionPeriodCalculationsService.GetPercentageProgressToAlumniStatus(member);
 
-    Model = new MemberSubscriptionPercentBarViewModel(percentage);
+		Model = new MemberSubscriptionPercentBarViewModel(percentage);
 
-    UserProfileViewModel = new UserProfileViewModel(member);
-  }
+		UserProfileViewModel = new UserProfileViewModel(member);
+	}
 
-  public bool GetIsAlumni()
-  {
-    return User.IsInRole(AuthConstants.Roles.ALUMNI);
-  }
+	public bool GetIsAlumni()
+	{
+		return User.IsInRole(AuthConstants.Roles.ALUMNI);
+	}
 }

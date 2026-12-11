@@ -2,5 +2,5 @@
 
 public class SubscriptionPlanOptions
 {
-  public int? expectedNumberOfSubscriptionPlansNotInPaymentProvider { get; set; }
+	public int? expectedNumberOfSubscriptionPlansNotInPaymentProvider { get; set; }
 }

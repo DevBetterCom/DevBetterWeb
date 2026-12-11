@@ -3,11 +3,11 @@ using DevBetterWeb.Core.Entities;
 
 namespace DevBetterWeb.Core.Specs;
 
-public class MemberByUserIdSpec : Specification<Member>, 
+public class MemberByUserIdSpec : Specification<Member>,
 	ISingleResultSpecification<Member>
 {
-  public MemberByUserIdSpec(string userId)
-  {
-    Query.Where(member => member.UserId == userId);
-  }
+	public MemberByUserIdSpec(string userId)
+	{
+		Query.Where(member => member.UserId == userId);
+	}
 }

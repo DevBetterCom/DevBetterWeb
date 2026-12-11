@@ -82,7 +82,7 @@ public class DetailsModel : PageModel
 			_logger.LogError("member Not found");
 			return NotFound($"Member Not Found {applicationUser.Id}");
 		}
-	
+
 		Transcript = transcript;
 
 		BuildOEmbedViewModel(startTime, video.Data, oEmbed.Data, archiveVideo, member);

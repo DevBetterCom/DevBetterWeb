@@ -1,8 +1,8 @@
-﻿using Ardalis.ApiEndpoints;
+﻿using System.Security.Claims;
+using Ardalis.ApiEndpoints;
 using DevBetterWeb.Core;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace DevBetterWeb.Web.UserEndpoints;
 

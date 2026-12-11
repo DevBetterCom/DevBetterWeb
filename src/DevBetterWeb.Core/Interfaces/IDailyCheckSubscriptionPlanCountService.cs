@@ -4,5 +4,5 @@ namespace DevBetterWeb.Core.Interfaces;
 
 public interface IDailyCheckSubscriptionPlanCountService
 {
-  Task WarnIfNumberOfMemberSubscriptionPlansDifferentThanExpected(AppendOnlyStringList messages);
+	Task WarnIfNumberOfMemberSubscriptionPlansDifferentThanExpected(AppendOnlyStringList messages);
 }

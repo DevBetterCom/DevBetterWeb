@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using DevBetterWeb.Core.Entities;
 
 namespace DevBetterWeb.Core.Interfaces;
+
 public interface IAddCreatedVideoToFolderService
 {
 	Task<bool> ExecuteAsync(bool isBaseFolder, long? folderId, ArchiveVideo archiveVideo, CancellationToken cancellationToken = default);

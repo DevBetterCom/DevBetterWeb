@@ -8,16 +8,16 @@ namespace DevBetterWeb.Core.Handlers;
 
 public class DiscordLogForgotPasswordHandler : IHandle<PasswordResetEvent>
 {
-  private readonly AdminUpdatesWebhook _webhook;
+	private readonly AdminUpdatesWebhook _webhook;
 
-  public DiscordLogForgotPasswordHandler(AdminUpdatesWebhook webhook)
-  {
-    _webhook = webhook;
-  }
+	public DiscordLogForgotPasswordHandler(AdminUpdatesWebhook webhook)
+	{
+		_webhook = webhook;
+	}
 
-  public Task Handle(PasswordResetEvent domainEvent, CancellationToken cancellationToken)
-  {
-    var message = $"Password reset requested by {domainEvent.EmailAddress}.";
-    return _webhook.SendAsync(message);
-  }
+	public Task Handle(PasswordResetEvent domainEvent, CancellationToken cancellationToken)
+	{
+		var message = $"Password reset requested by {domainEvent.EmailAddress}.";
+		return _webhook.SendAsync(message);
+	}
 }

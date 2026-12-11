@@ -11,7 +11,7 @@ public class CustomerCreateResponse
 		CustomerId = customerId;
 		Email = email;
 	}
-	
+
 	public CustomerCreateResponse(string? errorMessage)
 	{
 		ErrorMessage = errorMessage;

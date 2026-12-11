@@ -17,10 +17,10 @@ public class BookDetailsModel : PageModel
 		_filteredBookDetailsService = filteredBookDetailsService;
 	}
 
-  public async Task<IActionResult> OnGet(string bookId)
-  {
-    BookDetailsViewModel = await _filteredBookDetailsService.GetBookDetailsAsync(bookId);
+	public async Task<IActionResult> OnGet(string bookId)
+	{
+		BookDetailsViewModel = await _filteredBookDetailsService.GetBookDetailsAsync(bookId);
 
 		return Page();
-  }
+	}
 }

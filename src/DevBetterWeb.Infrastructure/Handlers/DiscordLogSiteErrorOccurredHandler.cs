@@ -8,16 +8,16 @@ namespace DevBetterWeb.Core.Handlers;
 
 public class DiscordLogSiteErrorOccurredHandler : IHandle<SiteErrorOccurredEvent>
 {
-  private readonly AdminUpdatesWebhook _webhook;
+	private readonly AdminUpdatesWebhook _webhook;
 
-  public DiscordLogSiteErrorOccurredHandler(AdminUpdatesWebhook webhook)
-  {
-    _webhook = webhook;
-  }
+	public DiscordLogSiteErrorOccurredHandler(AdminUpdatesWebhook webhook)
+	{
+		_webhook = webhook;
+	}
 
-  public Task Handle(SiteErrorOccurredEvent domainEvent, CancellationToken cancellationToken)
-  {
-	  var message = $"Site error: {domainEvent.SiteException.ToString()}.";
-    return _webhook.SendAsync(message);
-  }
+	public Task Handle(SiteErrorOccurredEvent domainEvent, CancellationToken cancellationToken)
+	{
+		var message = $"Site error: {domainEvent.SiteException.ToString()}.";
+		return _webhook.SendAsync(message);
+	}
 }

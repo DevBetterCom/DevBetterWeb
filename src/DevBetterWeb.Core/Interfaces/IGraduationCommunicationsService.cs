@@ -5,5 +5,5 @@ namespace DevBetterWeb.Core.Interfaces;
 
 public interface IGraduationCommunicationsService
 {
-  Task SendGraduationCommunications(Member member);
+	Task SendGraduationCommunications(Member member);
 }

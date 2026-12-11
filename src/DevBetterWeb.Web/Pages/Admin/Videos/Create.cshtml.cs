@@ -10,7 +10,7 @@ public class CreateModel : PageModel
 {
 
 	public IActionResult OnGet()
-  {
-    return Page();
-  }
+	{
+		return Page();
+	}
 }

@@ -15,16 +15,16 @@ public class BookViewModel
 	public int? BookCategoryId { get; set; }
 
 	public BookViewModel()
-  {
-  }
+	{
+	}
 
-  public BookViewModel(Book book)
-  {
-    Title = book.Title;
-    Author = book.Author;
+	public BookViewModel(Book book)
+	{
+		Title = book.Title;
+		Author = book.Author;
 		MemberWhoUploadName = book.MemberWhoUpload?.UserFullName();
 		Details = book.Details;
-    PurchaseUrl = book.PurchaseUrl;
+		PurchaseUrl = book.PurchaseUrl;
 		BookCategoryName = book.BookCategory?.Title;
 		ReadsCount = book.MembersWhoHaveRead!.Count;
 		BookCategoryId = book.BookCategoryId;

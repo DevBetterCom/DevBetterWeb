@@ -2,7 +2,7 @@
 
 public class ApiMailSenderOptions
 {
-  public string? ApiBaseUrl { get; set; }
-  public string? ApiKey { get; set; }
-  public string? Sender { get; set; }
+	public string? ApiBaseUrl { get; set; }
+	public string? ApiKey { get; set; }
+	public string? Sender { get; set; }
 }

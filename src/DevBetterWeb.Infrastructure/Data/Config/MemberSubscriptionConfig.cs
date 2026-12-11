@@ -6,9 +6,9 @@ namespace DevBetterWeb.Infrastructure.Data.Config;
 
 class MemberSubscriptionConfig : IEntityTypeConfiguration<MemberSubscription>
 {
-  public void Configure(EntityTypeBuilder<MemberSubscription> builder)
-  {
-    builder.OwnsOne(x => x.Dates)
-           .ToTable("MemberSubscriptionDates");
-  }
+	public void Configure(EntityTypeBuilder<MemberSubscription> builder)
+	{
+		builder.OwnsOne(x => x.Dates)
+					 .ToTable("MemberSubscriptionDates");
+	}
 }

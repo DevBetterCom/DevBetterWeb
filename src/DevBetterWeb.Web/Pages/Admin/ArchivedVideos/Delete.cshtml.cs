@@ -13,69 +13,69 @@ namespace DevBetterWeb.Web.Pages.Admin.ArchivedVideos;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class DeleteModel : PageModel
 {
-  private readonly IRepository<ArchiveVideo> _videoRepository;
+	private readonly IRepository<ArchiveVideo> _videoRepository;
 
-  public DeleteModel(IRepository<ArchiveVideo> videoRepository)
-  {
-    _videoRepository = videoRepository;
-  }
+	public DeleteModel(IRepository<ArchiveVideo> videoRepository)
+	{
+		_videoRepository = videoRepository;
+	}
 
-  protected class DeleteVideoModel
-  {
-    public int Id { get; set; }
-  }
+	protected class DeleteVideoModel
+	{
+		public int Id { get; set; }
+	}
 
-  public ArchiveVideoDeleteDTO? ArchiveVideoToDelete { get; set; }
+	public ArchiveVideoDeleteDTO? ArchiveVideoToDelete { get; set; }
 
-  public class ArchiveVideoDeleteDTO
-  {
-    public int Id { get; set; }
-    public string? Title { get; set; }
+	public class ArchiveVideoDeleteDTO
+	{
+		public int Id { get; set; }
+		public string? Title { get; set; }
 
-    [DisplayName(DisplayConstants.ArchivedVideo.DateCreated)]
-    public DateTimeOffset DateCreated { get; set; }
+		[DisplayName(DisplayConstants.ArchivedVideo.DateCreated)]
+		public DateTimeOffset DateCreated { get; set; }
 
-    [DisplayName(DisplayConstants.ArchivedVideo.VideoUrl)]
-    public string? VideoUrl { get; set; }
-  }
+		[DisplayName(DisplayConstants.ArchivedVideo.VideoUrl)]
+		public string? VideoUrl { get; set; }
+	}
 
-  public async Task<IActionResult> OnGetAsync(int? id)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnGetAsync(int? id)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    var archiveVideo = await _videoRepository.GetByIdAsync(id.Value);
+		var archiveVideo = await _videoRepository.GetByIdAsync(id.Value);
 
-    if (archiveVideo == null)
-    {
-      return NotFound();
-    }
-    ArchiveVideoToDelete = new ArchiveVideoDeleteDTO
-    {
-      Id = archiveVideo.Id,
-      Title = archiveVideo.Title,
-      DateCreated = archiveVideo.DateCreated,
-      VideoUrl = archiveVideo.VideoUrl
-    };
-    return Page();
-  }
+		if (archiveVideo == null)
+		{
+			return NotFound();
+		}
+		ArchiveVideoToDelete = new ArchiveVideoDeleteDTO
+		{
+			Id = archiveVideo.Id,
+			Title = archiveVideo.Title,
+			DateCreated = archiveVideo.DateCreated,
+			VideoUrl = archiveVideo.VideoUrl
+		};
+		return Page();
+	}
 
-  public async Task<IActionResult> OnPostAsync(int? id)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnPostAsync(int? id)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    var archiveVideo = await _videoRepository.GetByIdAsync(id.Value);
+		var archiveVideo = await _videoRepository.GetByIdAsync(id.Value);
 
-    if (archiveVideo != null)
-    {
-      await _videoRepository.DeleteAsync(archiveVideo);
-    }
+		if (archiveVideo != null)
+		{
+			await _videoRepository.DeleteAsync(archiveVideo);
+		}
 
-    return RedirectToPage("./Index");
-  }
+		return RedirectToPage("./Index");
+	}
 }

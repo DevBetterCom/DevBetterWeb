@@ -9,11 +9,11 @@ namespace DevBetterWeb.Web.Pages.CoachingSessions;
 public class CreateModel : PageModel
 {
 	public CreateModel()
-  {
-  }
+	{
+	}
 
-  public IActionResult OnGet()
-  {
-    return Page();
-  }
+	public IActionResult OnGet()
+	{
+		return Page();
+	}
 }

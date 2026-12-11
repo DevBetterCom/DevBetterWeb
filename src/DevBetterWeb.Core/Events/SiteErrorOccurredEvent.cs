@@ -5,10 +5,10 @@ namespace DevBetterWeb.Core.Events;
 
 public class SiteErrorOccurredEvent : BaseDomainEvent
 {
-  public SiteErrorOccurredEvent(Exception siteException)
-  {
-    SiteException = siteException;
-  }
+	public SiteErrorOccurredEvent(Exception siteException)
+	{
+		SiteException = siteException;
+	}
 
-  public Exception SiteException { get; }
+	public Exception SiteException { get; }
 }

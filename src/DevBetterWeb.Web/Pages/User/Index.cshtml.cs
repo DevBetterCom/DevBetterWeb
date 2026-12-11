@@ -24,7 +24,7 @@ public class IndexModel : PageModel
 	public List<MemberSubscriptionPercentCircleViewModel> PercentModels { get; set; } = new List<MemberSubscriptionPercentCircleViewModel>();
 	public bool IsAdministrator { get; set; }
 
-	public IndexModel(UserManager<ApplicationUser> userManager, IMemberSubscriptionPeriodCalculationsService memberSubscriptionPeriodCalculationsService, 
+	public IndexModel(UserManager<ApplicationUser> userManager, IMemberSubscriptionPeriodCalculationsService memberSubscriptionPeriodCalculationsService,
 		IRepository<Member> memberRepository)
 	{
 		_userManager = userManager;

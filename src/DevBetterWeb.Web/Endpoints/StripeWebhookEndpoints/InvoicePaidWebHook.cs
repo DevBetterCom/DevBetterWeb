@@ -42,7 +42,7 @@ public class InvoicePaidWebHook : EndpointBaseAsync
 		_logger.LogInformation("Start Stripe Endpoint: stripe-invoice-paid-web-hook");
 
 		string json;
-		using (var streamReader =  new StreamReader(HttpContext.Request.Body))
+		using (var streamReader = new StreamReader(HttpContext.Request.Body))
 		{
 			json = await streamReader.ReadToEndAsync();
 		}

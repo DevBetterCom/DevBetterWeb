@@ -7,29 +7,29 @@ namespace DevBetterWeb.Infrastructure.Data.Config;
 
 public class MemberVideoProgressConfig : IEntityTypeConfiguration<MemberVideoProgress>
 {
-  public void Configure(EntityTypeBuilder<MemberVideoProgress> builder)
-  {
-    builder
-	    .ToTable("MembersVideosProgress")
-	    .HasKey(x => x.Id);
+	public void Configure(EntityTypeBuilder<MemberVideoProgress> builder)
+	{
+		builder
+			.ToTable("MembersVideosProgress")
+			.HasKey(x => x.Id);
 
-    builder
+		builder
 		.Property(t => t.VideoWatchedStatus)
 		.HasColumnName("VideoWatchedStatus")
 		.HasMaxLength(DataConfigConstants.TYPE_ONE_CHAR_WIDTH)
 		.HasConversion<VideoWatchedStatusConverter>()
 		.IsRequired();
 
-    builder
-	    .HasOne(t => t.Video)
-	    .WithMany(p => p.MembersVideoProgress)
-	    .HasForeignKey(d => d.ArchiveVideoId)
-	    .OnDelete(DeleteBehavior.ClientSetNull);
+		builder
+			.HasOne(t => t.Video)
+			.WithMany(p => p.MembersVideoProgress)
+			.HasForeignKey(d => d.ArchiveVideoId)
+			.OnDelete(DeleteBehavior.ClientSetNull);
 
-    builder
-	    .HasOne(t => t.Member)
-	    .WithMany(p => p.MemberVideosProgress)
-	    .HasForeignKey(d => d.MemberId)
-	    .OnDelete(DeleteBehavior.ClientSetNull);
+		builder
+			.HasOne(t => t.Member)
+			.WithMany(p => p.MemberVideosProgress)
+			.HasForeignKey(d => d.MemberId)
+			.OnDelete(DeleteBehavior.ClientSetNull);
 	}
 }

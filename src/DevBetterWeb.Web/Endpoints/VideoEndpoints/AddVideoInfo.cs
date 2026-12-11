@@ -4,9 +4,9 @@ using Ardalis.ApiEndpoints;
 using AutoMapper;
 using DevBetterWeb.Core.Entities;
 using DevBetterWeb.Core.Interfaces;
+using DevBetterWeb.Web.CustomAttributes;
 using DevBetterWeb.Web.Models;
 using Microsoft.AspNetCore.Mvc;
-using DevBetterWeb.Web.CustomAttributes;
 
 namespace DevBetterWeb.Web.Endpoints;
 

@@ -10,17 +10,17 @@ namespace DevBetterWeb.Tests.Services.MemberSubscriptionCancellationServiceTests
 
 public class SendFutureCancellationEmailAsync : MemberSubscriptionCancellationServiceTest
 {
-  private readonly string _email = "TestEmail";
-  private readonly DateTime _date = new DateTime(1, 1, 1);
+	private readonly string _email = "TestEmail";
+	private readonly DateTime _date = new DateTime(1, 1, 1);
 
-  [Fact]
-  public async Task SendsEmail()
-  {
-    _memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), CancellationToken.None).Returns(new Member());
-    _subscriptionPeriodCalculationsService.GetCurrentSubscriptionEndDate(Arg.Any<Member>()).Returns(_date);
+	[Fact]
+	public async Task SendsEmail()
+	{
+		_memberRepository.FirstOrDefaultAsync(Arg.Any<MemberByUserIdSpec>(), CancellationToken.None).Returns(new Member());
+		_subscriptionPeriodCalculationsService.GetCurrentSubscriptionEndDate(Arg.Any<Member>()).Returns(_date);
 
-    await _memberCancellationService.SendFutureCancellationEmailAsync(_email);
+		await _memberCancellationService.SendFutureCancellationEmailAsync(_email);
 
-    await _emailService.Received(1).SendEmailAsync(_email, Arg.Any<string>(), Arg.Any<string>());
-  }
+		await _emailService.Received(1).SendEmailAsync(_email, Arg.Any<string>(), Arg.Any<string>());
+	}
 }

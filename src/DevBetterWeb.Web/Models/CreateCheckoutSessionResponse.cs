@@ -4,6 +4,6 @@ namespace DevBetterWeb.Web.Models;
 
 public class CreateCheckoutSessionResponse
 {
-  [JsonProperty("sessionId")]
-  public string? SessionId { get; set; }
+	[JsonProperty("sessionId")]
+	public string? SessionId { get; set; }
 }

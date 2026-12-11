@@ -16,63 +16,63 @@ namespace DevBetterWeb.Web.Pages.Admin.Videos;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class DeleteAllModel : PageModel
 {
-  private readonly GetVideosUserAppearsService _getPagedVideosService;
-  private readonly GetVideoService _getVideoService;
-  private readonly DeleteVideoService _deleteVideoService;
-  private readonly IRepository<ArchiveVideo> _repository;
+	private readonly GetVideosUserAppearsService _getPagedVideosService;
+	private readonly GetVideoService _getVideoService;
+	private readonly DeleteVideoService _deleteVideoService;
+	private readonly IRepository<ArchiveVideo> _repository;
 
-  public DeleteAllModel(GetVideosUserAppearsService getPagedVideosService, GetVideoService getVideoService, DeleteVideoService deleteVideoService, IRepository<ArchiveVideo> repository)
-  {
-    _getPagedVideosService = getPagedVideosService;
-    _getVideoService = getVideoService;
+	public DeleteAllModel(GetVideosUserAppearsService getPagedVideosService, GetVideoService getVideoService, DeleteVideoService deleteVideoService, IRepository<ArchiveVideo> repository)
+	{
+		_getPagedVideosService = getPagedVideosService;
+		_getVideoService = getVideoService;
 
-    _deleteVideoService = deleteVideoService;
-    _repository = repository;
-  }
+		_deleteVideoService = deleteVideoService;
+		_repository = repository;
+	}
 
-  public IActionResult OnGet()
-  {
-    return Page();
-  }
+	public IActionResult OnGet()
+	{
+		return Page();
+	}
 
-  public async Task<IActionResult> OnPostAsync()
-  {
-    await DeleteAllVimeoVideosAsync();
-    await DeleteAllArchiveVideosAsync();
+	public async Task<IActionResult> OnPostAsync()
+	{
+		await DeleteAllVimeoVideosAsync();
+		await DeleteAllArchiveVideosAsync();
 
-    return RedirectToPage("./Index");
-  }
+		return RedirectToPage("./Index");
+	}
 
-  private async Task DeleteAllVimeoVideosAsync()
-  {
-    IApiResponse<DataPaged<Video>> allVideos;
-    var videosToDelete = new List<Video>();
-    var pageNumber = 1;
-    do
-    {
-      var getAllRequest = new GetVideosUserAppearsRequest();
+	private async Task DeleteAllVimeoVideosAsync()
+	{
+		IApiResponse<DataPaged<Video>> allVideos;
+		var videosToDelete = new List<Video>();
+		var pageNumber = 1;
+		do
+		{
+			var getAllRequest = new GetVideosUserAppearsRequest();
 			getAllRequest.Page = pageNumber;
 			allVideos = await _getPagedVideosService.ExecuteAsync(getAllRequest);
-      if (allVideos != null && allVideos.Data != null)
-      {
-        videosToDelete.AddRange(allVideos.Data.Data);
-      }
-      pageNumber++;
-    } while (allVideos != null && allVideos.Data != null);
+			if (allVideos != null && allVideos.Data != null)
+			{
+				videosToDelete.AddRange(allVideos.Data.Data);
+			}
+			pageNumber++;
+		} while (allVideos != null && allVideos.Data != null);
 
-    foreach (var video in videosToDelete)
-    {
+		foreach (var video in videosToDelete)
+		{
 			var deleteVideoRequest = new DeleteVideoRequest(video.Id);
-      await _deleteVideoService.ExecuteAsync(deleteVideoRequest);
-    }
-  }
+			await _deleteVideoService.ExecuteAsync(deleteVideoRequest);
+		}
+	}
 
-  private async Task DeleteAllArchiveVideosAsync()
-  {
-    var archiveVideos = await _repository.ListAsync();
-    if (archiveVideos != null)
-    {
-      await _repository.DeleteRangeAsync(archiveVideos);
-    }
-  }
+	private async Task DeleteAllArchiveVideosAsync()
+	{
+		var archiveVideos = await _repository.ListAsync();
+		if (archiveVideos != null)
+		{
+			await _repository.DeleteRangeAsync(archiveVideos);
+		}
+	}
 }

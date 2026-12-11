@@ -5,12 +5,12 @@ namespace DevBetterWeb.Core.Events;
 
 public class MemberAddedBookAddEvent : BaseDomainEvent
 {
-  public MemberAddedBookAddEvent(Member member, Book book)
-  {
-    Member = member;
-    Book = book;
-  }
+	public MemberAddedBookAddEvent(Member member, Book book)
+	{
+		Member = member;
+		Book = book;
+	}
 
-  public Member Member { get; }
-  public Book Book { get; }
+	public Member Member { get; }
+	public Book Book { get; }
 }

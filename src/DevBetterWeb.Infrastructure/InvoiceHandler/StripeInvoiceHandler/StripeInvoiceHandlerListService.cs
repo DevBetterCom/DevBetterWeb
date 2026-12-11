@@ -19,44 +19,44 @@ public class StripeInvoiceHandlerListService : IInvoiceHandlerListService
 		_paymentHandlerCustomerService = paymentHandlerCustomerService;
 	}
 
-  public async Task<List<Invoice>> ListAsync(CancellationToken cancellationToken = default)
-  {
-	  var invoiceListOptions = new InvoiceListOptions { Limit = 100 };
+	public async Task<List<Invoice>> ListAsync(CancellationToken cancellationToken = default)
+	{
+		var invoiceListOptions = new InvoiceListOptions { Limit = 100 };
 
-	  var stripeListInvoices = new StripeList<Invoice> { HasMore = true };
+		var stripeListInvoices = new StripeList<Invoice> { HasMore = true };
 		var invoices = new List<Invoice>();
 
-	  while (stripeListInvoices.HasMore)
-	  {
-		  stripeListInvoices = await _invoiceService.ListAsync(invoiceListOptions, cancellationToken: cancellationToken);
-		  invoices.AddRange(stripeListInvoices.Data);
+		while (stripeListInvoices.HasMore)
+		{
+			stripeListInvoices = await _invoiceService.ListAsync(invoiceListOptions, cancellationToken: cancellationToken);
+			invoices.AddRange(stripeListInvoices.Data);
 		}
 
-	  return invoices;
-  }
+		return invoices;
+	}
 
-  public async Task<List<Invoice>> ListByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
-  {
-	  var invoiceListOptions = new InvoiceListOptions { Limit = 100 };
+	public async Task<List<Invoice>> ListByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
+	{
+		var invoiceListOptions = new InvoiceListOptions { Limit = 100 };
 
-	  var stripeListInvoices = new StripeList<Invoice> { HasMore = true };
-	  var invoices = new List<Invoice>();
+		var stripeListInvoices = new StripeList<Invoice> { HasMore = true };
+		var invoices = new List<Invoice>();
 
-	  while (stripeListInvoices.HasMore)
-	  {
-		  stripeListInvoices = await _invoiceService.ListAsync(invoiceListOptions, cancellationToken: cancellationToken);
-		  var customerInvoices = stripeListInvoices.Data.Where(i => string.Equals(i.CustomerEmail, memberEmail, StringComparison.CurrentCultureIgnoreCase)).ToList();
-		  if (customerInvoices.Count > 0)
-		  {
-			  invoices.AddRange(customerInvoices);
-		  }
-	  }
+		while (stripeListInvoices.HasMore)
+		{
+			stripeListInvoices = await _invoiceService.ListAsync(invoiceListOptions, cancellationToken: cancellationToken);
+			var customerInvoices = stripeListInvoices.Data.Where(i => string.Equals(i.CustomerEmail, memberEmail, StringComparison.CurrentCultureIgnoreCase)).ToList();
+			if (customerInvoices.Count > 0)
+			{
+				invoices.AddRange(customerInvoices);
+			}
+		}
 
-	  return invoices;
-  }
-  
-  public async Task<List<Invoice>> SearchByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
-  {
+		return invoices;
+	}
+
+	public async Task<List<Invoice>> SearchByEmailAsync(string memberEmail, CancellationToken cancellationToken = default)
+	{
 		var invoices = new List<Invoice>();
 
 		var customer = _paymentHandlerCustomerService.GetCustomerByEmail(memberEmail);
@@ -69,21 +69,21 @@ public class StripeInvoiceHandlerListService : IInvoiceHandlerListService
 		invoiceSearchOptions.Query = $"customer:\"{customer.CustomerId}\"";
 		invoiceSearchOptions.Limit = 100;
 
-	  var stripeSearchInvoices = new StripeSearchResult<Invoice>{ HasMore = true };
-	  
-	  while (stripeSearchInvoices.HasMore)
-	  {
-		  stripeSearchInvoices = await _invoiceService.SearchAsync(invoiceSearchOptions, cancellationToken: cancellationToken);
-		  invoiceSearchOptions.Page = stripeSearchInvoices.NextPage;
+		var stripeSearchInvoices = new StripeSearchResult<Invoice> { HasMore = true };
 
-		  if (stripeSearchInvoices.Data.Count > 0)
-		  {
-			  invoices.AddRange(stripeSearchInvoices.Data);
-		  }
-	  }
+		while (stripeSearchInvoices.HasMore)
+		{
+			stripeSearchInvoices = await _invoiceService.SearchAsync(invoiceSearchOptions, cancellationToken: cancellationToken);
+			invoiceSearchOptions.Page = stripeSearchInvoices.NextPage;
 
-	  return invoices;
-  }
+			if (stripeSearchInvoices.Data.Count > 0)
+			{
+				invoices.AddRange(stripeSearchInvoices.Data);
+			}
+		}
+
+		return invoices;
+	}
 
 	public List<Invoice> SearchByEmail(string memberEmail)
 	{

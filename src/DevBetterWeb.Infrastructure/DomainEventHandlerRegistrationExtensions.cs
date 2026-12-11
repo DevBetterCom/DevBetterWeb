@@ -1,7 +1,7 @@
-﻿using DevBetterWeb.Core.Interfaces;
-using Microsoft.Extensions.DependencyInjection;
-using System.Linq;
+﻿using System.Linq;
 using System.Reflection;
+using DevBetterWeb.Core.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace DevBetterWeb.Infrastructure;
 

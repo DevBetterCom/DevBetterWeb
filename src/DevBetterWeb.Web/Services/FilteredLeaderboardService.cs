@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using DevBetterWeb.Web.Models;
-using System.Linq;
-using DevBetterWeb.Web.Interfaces;
-using DevBetterWeb.Infrastructure.Interfaces;
-using DevBetterWeb.Web.Pages.Leaderboard;
-using DevBetterWeb.Core.Entities;
 using DevBetterWeb.Core;
+using DevBetterWeb.Core.Entities;
+using DevBetterWeb.Infrastructure.Interfaces;
+using DevBetterWeb.Web.Interfaces;
+using DevBetterWeb.Web.Models;
+using DevBetterWeb.Web.Pages.Leaderboard;
 
 namespace DevBetterWeb.Web.Services;
 
@@ -47,9 +47,9 @@ public class FilteredLeaderboardService : IFilteredLeaderboardService
 		List<Member> alumniMembers = await _memberService.GetActiveAlumniMembersAsync();
 		List<int> alumniMemberIds = alumniMembers.Select(x => x.Id).ToList();
 
-		foreach ( var bookCategoryDto in bookCategories)
+		foreach (var bookCategoryDto in bookCategories)
 		{
-			foreach( var book in bookCategoryDto.Books)
+			foreach (var book in bookCategoryDto.Books)
 			{
 				for (int i = book.MembersWhoHaveRead.Count - 1; i >= 0; i--)
 				{
@@ -61,8 +61,9 @@ public class FilteredLeaderboardService : IFilteredLeaderboardService
 					}
 					if (alumniMemberIds.Count <= 0 || !alumniMemberIds.Contains(book.MembersWhoHaveRead[i].Id))
 					{
-						book.MembersWhoHaveRead[i].RoleName = AuthConstants.Roles.MEMBERS;						
-					}else
+						book.MembersWhoHaveRead[i].RoleName = AuthConstants.Roles.MEMBERS;
+					}
+					else
 					{
 						book.MembersWhoHaveRead[i].RoleName = AuthConstants.Roles.ALUMNI;
 					}

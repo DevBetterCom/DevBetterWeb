@@ -5,12 +5,12 @@ namespace DevBetterWeb.Core.Specs;
 
 public sealed class VideoCommentByVideoIdSpec : Specification<VideoComment>
 {
-  public VideoCommentByVideoIdSpec(string videoId)
-  {
-	  var videoIdToSearchBy = long.Parse(videoId);
-	  Query
-		  .Where(x => x.VideoId == videoIdToSearchBy)
-		  .Include(x => x.Replies)
-		  .OrderByDescending(x => x.CreatedAt);
-  }
+	public VideoCommentByVideoIdSpec(string videoId)
+	{
+		var videoIdToSearchBy = long.Parse(videoId);
+		Query
+			.Where(x => x.VideoId == videoIdToSearchBy)
+			.Include(x => x.Replies)
+			.OrderByDescending(x => x.CreatedAt);
+	}
 }

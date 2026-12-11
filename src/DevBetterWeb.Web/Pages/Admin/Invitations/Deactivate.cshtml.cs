@@ -17,37 +17,37 @@ public class DeactivateModel : PageModel
 
 	public string Message { get; private set; } = "";
 
-  public DeactivateModel(IRepository<Invitation> invitationRepository, INewMemberService newMemberService)
-  {
-	  _invitationRepository = invitationRepository;
-	  _newMemberService = newMemberService;
-  }
+	public DeactivateModel(IRepository<Invitation> invitationRepository, INewMemberService newMemberService)
+	{
+		_invitationRepository = invitationRepository;
+		_newMemberService = newMemberService;
+	}
 
-  public async Task OnGetAsync(string inviteCode)
-  {
-    var spec = new InvitationByInviteCodeSpec(inviteCode);
-    var invitation = await _invitationRepository.FirstOrDefaultAsync(spec);
+	public async Task OnGetAsync(string inviteCode)
+	{
+		var spec = new InvitationByInviteCodeSpec(inviteCode);
+		var invitation = await _invitationRepository.FirstOrDefaultAsync(spec);
 
-    Message = invitation != null ? 
-	    $"If you are sure you want to deactivate {inviteCode} with email {invitation.Email} from DevBetter, click below." : 
-	    "Invalid Link. Please try again.";
-  }
+		Message = invitation != null ?
+			$"If you are sure you want to deactivate {inviteCode} with email {invitation.Email} from DevBetter, click below." :
+			"Invalid Link. Please try again.";
+	}
 
-  public async Task<PageResult> OnPost(string inviteCode)
-  {
+	public async Task<PageResult> OnPost(string inviteCode)
+	{
 		var spec = new InvitationByInviteCodeSpec(inviteCode);
 		var invitation = await _invitationRepository.FirstOrDefaultAsync(spec);
 
 		try
-    {
-      await _newMemberService.DeactivateInviteAsync(invitation!);
-      Message = $"{inviteCode} [{invitation!.Email}] has been deactivated from DevBetter.";
-      return Page();
-    }
-    catch(Exception)
-    {
-      Message = "Attempt to deactivate invitation failed.";
-      return Page();
-    }
-  }
+		{
+			await _newMemberService.DeactivateInviteAsync(invitation!);
+			Message = $"{inviteCode} [{invitation!.Email}] has been deactivated from DevBetter.";
+			return Page();
+		}
+		catch (Exception)
+		{
+			Message = "Attempt to deactivate invitation failed.";
+			return Page();
+		}
+	}
 }

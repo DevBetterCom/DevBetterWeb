@@ -22,169 +22,169 @@ namespace DevBetterWeb.Web.Areas.Identity.Pages.Account;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class NewMemberRegisterModel : PageModel
 {
-  private readonly UserManager<ApplicationUser> _userManager;
-  private readonly RoleManager<IdentityRole> _roleManager;
-  private readonly IUserRoleMembershipService _userRoleMembershipService;
-  private readonly ILogger<RegisterModel> _logger;
-  private readonly ICaptchaValidator _captchaValidator;
-  private readonly INewMemberService _newMemberService;
+	private readonly UserManager<ApplicationUser> _userManager;
+	private readonly RoleManager<IdentityRole> _roleManager;
+	private readonly IUserRoleMembershipService _userRoleMembershipService;
+	private readonly ILogger<RegisterModel> _logger;
+	private readonly ICaptchaValidator _captchaValidator;
+	private readonly INewMemberService _newMemberService;
 	private readonly IMediator _mediator;
 
 	public NewMemberRegisterModel(
-          UserManager<ApplicationUser> userManager,
-          RoleManager<IdentityRole> roleManager,
-          IUserRoleMembershipService userRoleMembershipService,
-          ILogger<RegisterModel> logger,
-          ICaptchaValidator captchaValidator,
-          INewMemberService newMemberService,
+					UserManager<ApplicationUser> userManager,
+					RoleManager<IdentityRole> roleManager,
+					IUserRoleMembershipService userRoleMembershipService,
+					ILogger<RegisterModel> logger,
+					ICaptchaValidator captchaValidator,
+					INewMemberService newMemberService,
 					IMediator mediator)
-  {
-    _userManager = userManager;
-    _roleManager = roleManager;
-    _userRoleMembershipService = userRoleMembershipService;
-    _logger = logger;
-    _captchaValidator = captchaValidator;
-    _newMemberService = newMemberService;
+	{
+		_userManager = userManager;
+		_roleManager = roleManager;
+		_userRoleMembershipService = userRoleMembershipService;
+		_logger = logger;
+		_captchaValidator = captchaValidator;
+		_newMemberService = newMemberService;
 		_mediator = mediator;
 	}
 
-  [BindProperty]
-  public InputModel? Input { get; set; }
+	[BindProperty]
+	public InputModel? Input { get; set; }
 
-  public string ReturnUrl { get; set; } = "../User/MyProfile/Personal";
-  public string? ErrorMessage { get; set; }
-  public string? Email { get; set; }
+	public string ReturnUrl { get; set; } = "../User/MyProfile/Personal";
+	public string? ErrorMessage { get; set; }
+	public string? Email { get; set; }
 
 	public class InputModel
-  {
-    [Required]
-    [Display(Name = "First Name")]
-    public string? FirstName { get; set; }
-    [Required]
-    [Display(Name = "Last Name")]
-    public string? LastName { get; set; }
+	{
+		[Required]
+		[Display(Name = "First Name")]
+		public string? FirstName { get; set; }
+		[Required]
+		[Display(Name = "Last Name")]
+		public string? LastName { get; set; }
 
-    [Required]
-    [Display(Name = "Country")]
-    public string? Country { get; set; }
+		[Required]
+		[Display(Name = "Country")]
+		public string? Country { get; set; }
 
-    [Required]
-    [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 2)]
+		[Required]
+		[StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 2)]
 		[Display(Name = "City")]
-    public string? City { get; set; }
+		public string? City { get; set; }
 
-    [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 2)]
-    [Display(Name = "State")]
-    public string? State { get; set; }
+		[StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 2)]
+		[Display(Name = "State")]
+		public string? State { get; set; }
 
 		[Required]
-    [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+		[StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
 		[Display(Name = "Street Address")]
-    public string? StreetAddress { get; set; }
-
-    [Required]
-    [StringLength(10, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 4)]
-		[Display(Name = "Postal Code")]
-    public string? PostalCode { get; set; }
+		public string? StreetAddress { get; set; }
 
 		[Required]
-    [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
-    [DataType(DataType.Password)]
-    [Display(Name = "Password")]
-    public string? Password { get; set; }
+		[StringLength(10, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 4)]
+		[Display(Name = "Postal Code")]
+		public string? PostalCode { get; set; }
 
-    [DataType(DataType.Password)]
-    [Display(Name = "Confirm password")]
-    [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
-    public string? ConfirmPassword { get; set; }
-  }
+		[Required]
+		[StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+		[DataType(DataType.Password)]
+		[Display(Name = "Password")]
+		public string? Password { get; set; }
 
-  public async Task<PageResult> OnGet(string inviteCode, string email)
-  {
-    ErrorMessage = "";
+		[DataType(DataType.Password)]
+		[Display(Name = "Confirm password")]
+		[Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+		public string? ConfirmPassword { get; set; }
+	}
 
-    var validEmailAndInviteCode = await _newMemberService.VerifyValidEmailAndInviteCodeAsync(email, inviteCode);
-    _logger.LogInformation($"{validEmailAndInviteCode.Value}");
+	public async Task<PageResult> OnGet(string inviteCode, string email)
+	{
+		ErrorMessage = "";
 
-    if (!validEmailAndInviteCode.Value.Equals("success"))
-    {
-      var errorMessage = "Your email or invite code is invalid. Please confirm you've clicked the correct link and try again.";
-      DisplayErrorMessage(errorMessage);
-    }
+		var validEmailAndInviteCode = await _newMemberService.VerifyValidEmailAndInviteCodeAsync(email, inviteCode);
+		_logger.LogInformation($"{validEmailAndInviteCode.Value}");
 
-    // if we get this far, email and invite code are valid
-    Email = email;
+		if (!validEmailAndInviteCode.Value.Equals("success"))
+		{
+			var errorMessage = "Your email or invite code is invalid. Please confirm you've clicked the correct link and try again.";
+			DisplayErrorMessage(errorMessage);
+		}
 
-    return Page();
-  }
+		// if we get this far, email and invite code are valid
+		Email = email;
 
-  public PageResult DisplayErrorMessage(string message)
-  {
-    ErrorMessage = message;
-    return Page();
-  }
+		return Page();
+	}
 
-  public async Task<IActionResult> OnPostAsync(string captcha, string inviteCode, string email, string? returnUrl = null)
-  {
-	  try
-	  {
-		  returnUrl ??= Url.Content("~/");
-		  if (!await _captchaValidator.IsCaptchaPassedAsync(captcha))
-		  {
-			  ModelState.AddModelError("captcha", "Captcha validation failed");
-		  }
+	public PageResult DisplayErrorMessage(string message)
+	{
+		ErrorMessage = message;
+		return Page();
+	}
 
-		  if (ModelState.IsValid)
-		  {
-			  if (Input is null) throw new Exception("Input is null.");
-			  var user = new ApplicationUser { UserName = email, Email = email, DateCreated = DateTime.UtcNow };
-			  var result = await _userManager.CreateAsync(user, Input!.Password!);
-			  if (result.Succeeded)
-			  {
-				  _logger.LogInformation("User created a new account with password.");
+	public async Task<IActionResult> OnPostAsync(string captcha, string inviteCode, string email, string? returnUrl = null)
+	{
+		try
+		{
+			returnUrl ??= Url.Content("~/");
+			if (!await _captchaValidator.IsCaptchaPassedAsync(captcha))
+			{
+				ModelState.AddModelError("captcha", "Captcha validation failed");
+			}
 
-				  var newUserEvent = new NewUserRegisteredEvent(email,
-					  Request.HttpContext.Connection.RemoteIpAddress!.ToString());
+			if (ModelState.IsValid)
+			{
+				if (Input is null) throw new Exception("Input is null.");
+				var user = new ApplicationUser { UserName = email, Email = email, DateCreated = DateTime.UtcNow };
+				var result = await _userManager.CreateAsync(user, Input!.Password!);
+				if (result.Succeeded)
+				{
+					_logger.LogInformation("User created a new account with password.");
 
-				  await _mediator.Publish(newUserEvent);
+					var newUserEvent = new NewUserRegisteredEvent(email,
+						Request.HttpContext.Connection.RemoteIpAddress!.ToString());
 
-				  var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-				  var userId = user.Id;
+					await _mediator.Publish(newUserEvent);
 
-				  var emailConfirmationResult = await _userManager.ConfirmEmailAsync(user, code);
-				  if (!emailConfirmationResult.Succeeded)
-				  {
-					  throw new InvalidOperationException($"Error confirming email for user with ID '{userId}':");
-				  }
+					var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+					var userId = user.Id;
 
-				  await _newMemberService.MemberSetupAsync(userId, Input.FirstName!, Input.LastName!, inviteCode!, email, Input.StreetAddress!, Input.City!, Input.State!, Input.PostalCode!, Input.Country!);
+					var emailConfirmationResult = await _userManager.ConfirmEmailAsync(user, code);
+					if (!emailConfirmationResult.Succeeded)
+					{
+						throw new InvalidOperationException($"Error confirming email for user with ID '{userId}':");
+					}
 
-				  _logger.LogInformation($"Adding user {user.Email} to Member Role");
-				  var roles = await _roleManager.Roles.ToListAsync();
-				  var memberRole = roles.FirstOrDefault(r => r.Name == "Member");
-				  if (memberRole != null)
-				  {
-					  await _userRoleMembershipService.AddUserToRoleAsync(userId, memberRole.Id);
-				  }
+					await _newMemberService.MemberSetupAsync(userId, Input.FirstName!, Input.LastName!, inviteCode!, email, Input.StreetAddress!, Input.City!, Input.State!, Input.PostalCode!, Input.Country!);
 
-				  return Redirect("/User/MyProfile");
-			  }
+					_logger.LogInformation($"Adding user {user.Email} to Member Role");
+					var roles = await _roleManager.Roles.ToListAsync();
+					var memberRole = roles.FirstOrDefault(r => r.Name == "Member");
+					if (memberRole != null)
+					{
+						await _userRoleMembershipService.AddUserToRoleAsync(userId, memberRole.Id);
+					}
 
-			  foreach (var error in result.Errors)
-			  {
-				  ModelState.AddModelError(string.Empty, error.Description);
-			  }
-		  }
-	  }
-	  catch (Exception exception)
-	  {
+					return Redirect("/User/MyProfile");
+				}
+
+				foreach (var error in result.Errors)
+				{
+					ModelState.AddModelError(string.Empty, error.Description);
+				}
+			}
+		}
+		catch (Exception exception)
+		{
 			_logger.LogError(exception, "NewUserRegistered Exception");
 			var exceptionEvent = new ExceptionEvent(exception);
 			await _mediator.Publish(exceptionEvent);
-	  }
-    
+		}
 
-    // If we got this far, something failed, redisplay form
-    return Page();
-  }
+
+		// If we got this far, something failed, redisplay form
+		return Page();
+	}
 }

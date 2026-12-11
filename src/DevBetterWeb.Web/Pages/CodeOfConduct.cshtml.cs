@@ -4,7 +4,7 @@ namespace DevBetterWeb.Web.Pages;
 
 public class CoCModel : PageModel
 {
-  public void OnGet()
-  {
-  }
+	public void OnGet()
+	{
+	}
 }

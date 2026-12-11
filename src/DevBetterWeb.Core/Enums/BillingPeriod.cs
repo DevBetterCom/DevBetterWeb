@@ -2,7 +2,7 @@
 
 public enum BillingPeriod
 {
-  None,
-  Month,
-  Year
+	None,
+	Month,
+	Year
 }

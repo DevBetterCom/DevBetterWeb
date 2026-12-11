@@ -21,114 +21,114 @@ namespace DevBetterWeb.Web.Pages.Admin.ArchivedVideos;
 [Authorize(Roles = AuthConstants.Roles.ADMINISTRATORS)]
 public class EditModel : PageModel
 {
-  private readonly IRepository<ArchiveVideo> _videoRepository;
-  private readonly AppDbContext _context;
-  private readonly UserManager<ApplicationUser> _userManager;
-  private readonly IRepository<Member> _memberRepository;
+	private readonly IRepository<ArchiveVideo> _videoRepository;
+	private readonly AppDbContext _context;
+	private readonly UserManager<ApplicationUser> _userManager;
+	private readonly IRepository<Member> _memberRepository;
 
-  public EditModel(
-	  IRepository<ArchiveVideo> videoRepository, 
-	  AppDbContext context,
+	public EditModel(
+		IRepository<ArchiveVideo> videoRepository,
+		AppDbContext context,
 		UserManager<ApplicationUser> userManager,
-	  IRepository<Member> memberRepository)
-  {
-    _videoRepository = videoRepository;
-    _context = context;
-    _userManager = userManager;
-    _memberRepository = memberRepository;
-  }
+		IRepository<Member> memberRepository)
+	{
+		_videoRepository = videoRepository;
+		_context = context;
+		_userManager = userManager;
+		_memberRepository = memberRepository;
+	}
 
 #nullable disable
-  [BindProperty]
-  public ArchiveVideoEditDTO ArchiveVideoModel { get; set; }
+	[BindProperty]
+	public ArchiveVideoEditDTO ArchiveVideoModel { get; set; }
 #nullable enable
-  public List<Question> Questions { get; set; } = new List<Question>();
+	public List<Question> Questions { get; set; } = new List<Question>();
 
 
-  public class ArchiveVideoEditDTO
-  {
-    public int Id { get; set; }
-    [Required]
-    public string? Title { get; set; }
+	public class ArchiveVideoEditDTO
+	{
+		public int Id { get; set; }
+		[Required]
+		public string? Title { get; set; }
 
-    [DisplayName(DisplayConstants.ArchivedVideo.DateCreated)]
-    [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
-    public DateTimeOffset DateCreated { get; set; }
+		[DisplayName(DisplayConstants.ArchivedVideo.DateCreated)]
+		[DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+		public DateTimeOffset DateCreated { get; set; }
 
-    [DisplayName(DisplayConstants.ArchivedVideo.VideoUrl)]
-    public string? VideoUrl { get; set; }
-  }
+		[DisplayName(DisplayConstants.ArchivedVideo.VideoUrl)]
+		public string? VideoUrl { get; set; }
+	}
 
-  public async Task<IActionResult> OnGetAsync(int? id)
-  {
-    if (id == null)
-    {
-      return NotFound();
-    }
+	public async Task<IActionResult> OnGetAsync(int? id)
+	{
+		if (id == null)
+		{
+			return NotFound();
+		}
 
-    // TODO: use repo + spec here
-    var archiveVideoEntity = await _context.ArchiveVideos!
-        .AsNoTracking()
-        //.Include(v => v.Questions)
-        .FirstOrDefaultAsync(v => v.Id == id);
-
-
-    if (archiveVideoEntity == null)
-    {
-      return NotFound();
-    }
-    ArchiveVideoModel = new ArchiveVideoEditDTO
-    {
-      Id = archiveVideoEntity.Id,
-      DateCreated = archiveVideoEntity.DateCreated,
-      Title = archiveVideoEntity.Title,
-      VideoUrl = archiveVideoEntity.VideoUrl
-    };
-
-    //Questions = archiveVideoEntity.Questions;
-
-    return Page();
-  }
-
-  public async Task<IActionResult> OnPostAsync()
-  {
-    if (!ModelState.IsValid)
-    {
-      return Page();
-    }
-
-    var currentVideoEntity = await _videoRepository.GetByIdAsync(ArchiveVideoModel.Id);
-    if (currentVideoEntity == null)
-    {
-      return NotFound();
-    }
-
-    currentVideoEntity.Title = ArchiveVideoModel.Title;
-    currentVideoEntity.VideoUrl = ArchiveVideoModel.VideoUrl;
-
-    await _videoRepository.UpdateAsync(currentVideoEntity);
-
-    return RedirectToPage("./Index");
-  }
-
-  public async Task<IActionResult> OnPostEditQuestion(int questionId, string questionText, int timestamp)
-  {
-    var question = _context.Questions!.FirstOrDefault(x => x.Id == questionId);
-
-    if (question == null)
-    {
-      return BadRequest();
-    }
-    question.UpdateQuestion(questionText);
-
-    await _context.SaveChangesAsync();
+		// TODO: use repo + spec here
+		var archiveVideoEntity = await _context.ArchiveVideos!
+				.AsNoTracking()
+				//.Include(v => v.Questions)
+				.FirstOrDefaultAsync(v => v.Id == id);
 
 
-    return RedirectToPage("edit", new { id = question.ArchiveVideoId });
-  }
+		if (archiveVideoEntity == null)
+		{
+			return NotFound();
+		}
+		ArchiveVideoModel = new ArchiveVideoEditDTO
+		{
+			Id = archiveVideoEntity.Id,
+			DateCreated = archiveVideoEntity.DateCreated,
+			Title = archiveVideoEntity.Title,
+			VideoUrl = archiveVideoEntity.VideoUrl
+		};
 
-  public async Task<IActionResult> OnPostAddQuestion(int archiveVideoId, string questionText, int timestamp)
-  {
+		//Questions = archiveVideoEntity.Questions;
+
+		return Page();
+	}
+
+	public async Task<IActionResult> OnPostAsync()
+	{
+		if (!ModelState.IsValid)
+		{
+			return Page();
+		}
+
+		var currentVideoEntity = await _videoRepository.GetByIdAsync(ArchiveVideoModel.Id);
+		if (currentVideoEntity == null)
+		{
+			return NotFound();
+		}
+
+		currentVideoEntity.Title = ArchiveVideoModel.Title;
+		currentVideoEntity.VideoUrl = ArchiveVideoModel.VideoUrl;
+
+		await _videoRepository.UpdateAsync(currentVideoEntity);
+
+		return RedirectToPage("./Index");
+	}
+
+	public async Task<IActionResult> OnPostEditQuestion(int questionId, string questionText, int timestamp)
+	{
+		var question = _context.Questions!.FirstOrDefault(x => x.Id == questionId);
+
+		if (question == null)
+		{
+			return BadRequest();
+		}
+		question.UpdateQuestion(questionText);
+
+		await _context.SaveChangesAsync();
+
+
+		return RedirectToPage("edit", new { id = question.ArchiveVideoId });
+	}
+
+	public async Task<IActionResult> OnPostAddQuestion(int archiveVideoId, string questionText, int timestamp)
+	{
 		var currentUserName = User.Identity!.Name;
 		var applicationUser = await _userManager.FindByNameAsync(currentUserName!);
 
@@ -140,28 +140,28 @@ public class EditModel : PageModel
 		}
 
 		var question = new Question(member.Id, questionText);
-    question.SetArchiveVideoId(archiveVideoId);
+		question.SetArchiveVideoId(archiveVideoId);
 
-    _context.Questions!.Add(question);
+		_context.Questions!.Add(question);
 
-    await _context.SaveChangesAsync();
+		await _context.SaveChangesAsync();
 
-    return RedirectToPage("edit", new { id = archiveVideoId });
-  }
+		return RedirectToPage("edit", new { id = archiveVideoId });
+	}
 
-  public async Task<IActionResult> OnPostDeleteQuestion(int questionId)
-  {
-    var question = _context.Questions!.FirstOrDefault(x => x.Id == questionId);
+	public async Task<IActionResult> OnPostDeleteQuestion(int questionId)
+	{
+		var question = _context.Questions!.FirstOrDefault(x => x.Id == questionId);
 
-    if (question == null)
-    {
-      return BadRequest();
-    }
+		if (question == null)
+		{
+			return BadRequest();
+		}
 
-    var archiveVideoId = question.ArchiveVideoId;
-    _context.Questions!.Remove(question);
-    await _context.SaveChangesAsync();
+		var archiveVideoId = question.ArchiveVideoId;
+		_context.Questions!.Remove(question);
+		await _context.SaveChangesAsync();
 
-    return RedirectToPage("edit", new { id = question.ArchiveVideoId });
-  }
+		return RedirectToPage("edit", new { id = question.ArchiveVideoId });
+	}
 }

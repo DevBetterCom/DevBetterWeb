@@ -6,9 +6,9 @@ namespace DevBetterWeb.Web.MappingProfiles;
 
 public class BookCategoryProfile : Profile
 {
-  public BookCategoryProfile()
-  {
-	  CreateMap<BookCategory, BookCategoryDto>();
-    CreateMap<BookCategoryDto, BookCategory>();
-  }
+	public BookCategoryProfile()
+	{
+		CreateMap<BookCategory, BookCategoryDto>();
+		CreateMap<BookCategoryDto, BookCategory>();
+	}
 }
