@@ -16,6 +16,7 @@ using DevBetterWeb.Web;
 using DevBetterWeb.Web.Areas.Identity;
 using DevBetterWeb.Web.Interfaces;
 using DevBetterWeb.Web.Models;
+using Microsoft.Extensions.Options;
 using DevBetterWeb.Web.Services;
 using GoogleReCaptcha.V3;
 using GoogleReCaptcha.V3.Interface;
@@ -197,6 +198,11 @@ if (!string.IsNullOrWhiteSpace(appInsightsConnectionString))
 
 
 var app = builder.Build();
+
+if (!ApiSettings.IsConfigured(app.Services.GetRequiredService<IOptions<ApiSettings>>().Value.ApiKey))
+{
+	app.Logger.LogWarning("ApiSettings:ApiKey is not configured (empty or placeholder). Uploader API key access is disabled.");
+}
 
 if (app.Environment.IsDevelopment())
 {

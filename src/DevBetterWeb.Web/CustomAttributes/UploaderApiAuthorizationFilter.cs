@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using DevBetterWeb.Core;
 using DevBetterWeb.Web.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -23,8 +25,8 @@ public class UploaderApiAuthorizationFilter : IAuthorizationFilter
 
 	public void OnAuthorization(AuthorizationFilterContext context)
 	{
-		var apiKey = context.HttpContext.Request.Headers[Constants.ConfigKeys.ApiKey];
-		if (string.Equals(_expectedApiKey, apiKey.ToString(), StringComparison.CurrentCultureIgnoreCase))
+		var apiKey = context.HttpContext.Request.Headers[Constants.ConfigKeys.ApiKey].ToString();
+		if (IsValidApiKey(_expectedApiKey, apiKey))
 		{
 			return;
 		}
@@ -51,6 +53,23 @@ public class UploaderApiAuthorizationFilter : IAuthorizationFilter
 		{
 			context.Result = new UnauthorizedResult();
 		}
+	}
+
+	/// <summary>
+	/// Fails closed: an unset or placeholder configured key never matches, and the provided key
+	/// must be non-empty and match exactly (ordinal, case-sensitive, constant-time).
+	/// </summary>
+	public static bool IsValidApiKey(string? expectedApiKey, string? providedApiKey)
+	{
+		if (!ApiSettings.IsConfigured(expectedApiKey) || string.IsNullOrEmpty(providedApiKey))
+		{
+			return false;
+		}
+
+		// Hash both values so the comparison runs over equal-length buffers and doesn't leak key length.
+		var expectedHash = SHA256.HashData(Encoding.UTF8.GetBytes(expectedApiKey!));
+		var providedHash = SHA256.HashData(Encoding.UTF8.GetBytes(providedApiKey));
+		return CryptographicOperations.FixedTimeEquals(expectedHash, providedHash);
 	}
 
 	private static bool IsValidRole(string tokenRole, string targetRole)
