@@ -10,6 +10,10 @@ public static class DevBetterWebAppModel
 	public const string DatabaseName = "DevBetterWeb";
 	public const string WebResourceName = "web";
 
+	// Relative to the AppHost project directory.
+	public const string WebProjectPath = "../DevBetterWeb.Web/DevBetterWeb.Web.csproj";
+	public const string WebLaunchProfileName = "DevBetterWeb.Web - DEV";
+
 	// Matches DevBetterWeb.Core.Constants.DEFAULT_CONNECTION_STRING_NAME so the web project
 	// picks up ConnectionStrings:DefaultConnection without any code changes.
 	public const string ConnectionStringName = "DefaultConnection";
@@ -24,7 +28,7 @@ public static class DevBetterWebAppModel
 
 		var database = sql.AddDatabase(DatabaseResourceName, DatabaseName);
 
-		builder.AddProject<Projects.DevBetterWeb_Web>(WebResourceName, launchProfileName: "DevBetterWeb.Web - DEV")
+		builder.AddDotnetProject(WebResourceName, WebProjectPath, options => options.LaunchProfileName = WebLaunchProfileName)
 			.WithReference(database, ConnectionStringName)
 			.WaitFor(database)
 			.WithEnvironment(ApplyLocalMigrationsKey, "true")

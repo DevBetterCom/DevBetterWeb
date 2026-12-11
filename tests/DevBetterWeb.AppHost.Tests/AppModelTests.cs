@@ -1,5 +1,6 @@
 ﻿using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting.Testing;
 using DevBetterWeb.AppHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -75,7 +76,20 @@ public class AppModelTests
 		environment[DevBetterWebAppModel.ApplyLocalMigrationsKey].ShouldBe("true");
 	}
 
-	private static ProjectResource GetWeb(DistributedApplicationModel model) =>
-		model.Resources.OfType<ProjectResource>()
+	[Fact]
+	public async Task WebUsesDevLaunchProfileEndpoints()
+	{
+		var model = await BuildModelAsync();
+		var web = GetWeb(model);
+
+		// Ports come from the "DevBetterWeb.Web - DEV" profile in the Web project's launchSettings.json,
+		// so this fails if the project path or launch profile name stops resolving.
+		var ports = web.Annotations.OfType<EndpointAnnotation>().Select(e => e.Port).ToList();
+		ports.ShouldContain(5010);
+		ports.ShouldContain(5011);
+	}
+
+	private static DotnetProjectResource GetWeb(DistributedApplicationModel model) =>
+		model.Resources.OfType<DotnetProjectResource>()
 			.Single(r => r.Name == DevBetterWebAppModel.WebResourceName);
 }

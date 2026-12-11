@@ -102,7 +102,7 @@ The `DevBetterWeb.AppHost` project orchestrates the app for local development us
 - Applies the EF Core migrations for both `AppDbContext` and `IdentityDbContext` and seeds test data on startup
 - Opens the Aspire dashboard with logs, traces, metrics, and health for every resource
 
-Prerequisites: the .NET 11 SDK and a running container runtime ([Docker Desktop](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/)). The [Aspire CLI](https://aspire.dev/get-started/install-cli/) is optional.
+Prerequisites: the .NET 11 SDK and a running container runtime ([Docker Desktop](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/)). Building the AppHost requires the Aspire CLI bundle. If the [Aspire CLI](https://aspire.dev/get-started/install-cli/) isn't installed, the first build sets it up automatically via `dnx` (needs network access to nuget.org).
 
 From the root of the repo, run either:
 
